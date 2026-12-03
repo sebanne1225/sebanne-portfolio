@@ -29,10 +29,11 @@
         <span class="brand-sub">Warm Atelier</span>
       </a>
       <nav class="site-nav" aria-label="サイト内ナビゲーション">
-        <a href="#works">Works</a>
-        <a href="#ai-shifts">AI観・変化ログ</a>
-        <a href="#shelf">おすすめ棚</a>
-        <a href="#links">相互リンク</a>
+        <a href="#works" data-nav-section="works">Works</a>
+        <a href="#ai-view" data-nav-section="ai-view">AI観</a>
+        <a href="#ai-shifts" data-nav-section="ai-shifts">変化ログ</a>
+        <a href="#shelf" data-nav-section="shelf">おすすめ棚</a>
+        <a href="#links" data-nav-section="links">相互リンク</a>
         <a href="./design-guide.html">Design</a>
       </nav>
     </div>
@@ -78,12 +79,12 @@
                 <span class="v">9 packages</span>
               </li>
               <li>
-                <span class="k">BOOTH 無料配布</span>
-                <span class="v">¥0 (+任意おやつ)</span>
+                <span class="k">AI 観 ＆ 変化ログ</span>
+                <span class="v">12 views / 13 logs</span>
               </li>
               <li>
-                <span class="k">いまの関心</span>
-                <span class="v">VRC × AI × 音楽</span>
+                <span class="k">おすすめ棚</span>
+                <span class="v">16 picks (★3)</span>
               </li>
               <li>
                 <span class="k">相互リンク</span>
@@ -117,10 +118,10 @@
       </div>
 
       <div class="filter-bar" role="tablist" aria-label="作品カテゴリ切替">
-        <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">ぜんぶ (16)</button>
+        <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">ぜんぶ (17)</button>
         <button type="button" class="filter-btn" data-filter="vrc" role="tab" aria-selected="false">VRChat ツール・ギミック (10)</button>
         <button type="button" class="filter-btn" data-filter="ai" role="tab" aria-selected="false">AI・Web 実験 (2)</button>
-        <button type="button" class="filter-btn" data-filter="writing" role="tab" aria-selected="false">記事・お助け (4)</button>
+        <button type="button" class="filter-btn" data-filter="writing" role="tab" aria-selected="false">記事・お助け (5)</button>
       </div>
 
       <div class="works-grid" id="worksGrid">
@@ -376,8 +377,25 @@
             ひまり旅館で一緒に原因を探った「自作モデルの表情アニメーションがまったく動かない」トラブルの体験談。実機デバッグ画面を使いながら 4 段階の複合原因を 1 つずつ剥がした記録。
           </p>
           <div class="work-actions">
-            <!-- 個別ポスト URL を確認できたら差し替え -->
-            <a class="btn btn--subtle" href="https://x.com/sebanne_1225/articles" target="_blank" rel="noopener noreferrer">X 記事一覧で見る</a>
+            <a class="btn btn--subtle" href="https://x.com/sebanne_1225/status/2117855499215577558" target="_blank" rel="noopener noreferrer">X 記事を読む</a>
+          </div>
+        </article>
+
+        <article class="sb-soft-card work-card" data-cat="writing">
+          <div class="work-top">
+            <div class="work-badges">
+              <span class="sb-pill sb-pill--leaf">導入ガイド</span>
+              <span class="sb-pill">Unity × MCP</span>
+            </div>
+            <span class="work-ver">2026-11-24</span>
+          </div>
+          <h3>VRChat 用 Unity 2022.3 × CoplayDev「MCP for Unity」導入・全 AI ツール HTTP 共有ガイド</h3>
+          <p>
+            コミュニティ製 OSS「MCP for Unity」を Unity 2022.3.22f1 へ導入し、ローカル HTTP 経由で複数 AI ツールから共有する手順と、ハマりどころ（非アクティブ時の再接続など）をまとめた実測ガイド。
+          </p>
+          <div class="work-actions">
+            <a class="btn btn--subtle" href="https://x.com/sebanne_1225/status/2125168448242413978" target="_blank" rel="noopener noreferrer">X ガイドを読む</a>
+            <a class="btn btn--subtle" href="https://github.com/CoplayDev/unity-mcp" target="_blank" rel="noopener noreferrer">OSS リポ</a>
           </div>
         </article>
 
@@ -417,14 +435,14 @@
       </div>
     </section>
 
-    <!-- ==================== AI VIEW & PERSONAL SHIFTS ==================== -->
-    <section id="ai-shifts">
+    <!-- ==================== AI VIEW (CORE + NOTES) ==================== -->
+    <section id="ai-view">
       <div class="sec-head">
         <div>
-          <div class="sec-eyebrow">AI Philosophy &amp; Shift Log</div>
-          <h2>AI 観 ＆ 自分の変化ログ</h2>
+          <div class="sec-eyebrow">AI Philosophy</div>
+          <h2>せばんぬの AI 観</h2>
           <p class="sec-desc">
-            AI を「便利な効率化ツール」より「頭の外に置く相棒」として付き合う中で見えてきた考え方と、記事・動画・対話をきっかけに自分の見方や行動が変わった出来事をそのまま残している棚です。
+            AI を「便利な効率化ツール」より「頭の外に置く相棒」として付き合う中で見えてきた考え方。3 つの柱と、普段の試行錯誤から言葉になった 9 つのテーマを並べています。
           </p>
         </div>
       </div>
@@ -454,139 +472,67 @@
         </article>
       </div>
 
-      <!-- Shift Logs (Accordion) -->
-      <div class="shifts-list">
-
-        <details class="sb-soft-card shift-item" open>
-          <summary>
-            <div class="shift-summary-main">
-              <div class="shift-meta">
-                <span class="sb-pill sb-pill--orange">記事起点</span>
-                <span class="shift-date">2026-08-28</span>
-              </div>
-              <h3 class="shift-title">「AI で頭が良くなる人／悪くなる人」の二分の外にあった、自分の第 3 の立ち位置</h3>
-            </div>
-            <span class="shift-toggle">くわしく見る</span>
-          </summary>
-          <div class="shift-body">
-            <div class="shift-ba">
-              <div class="ba-box before">
-                <span class="ba-label">BEFORE</span>
-                「考えるのを丸投げしたい」と言ってる自分は、記事で言う『頭が悪くなる側』なのかな....と気になって立ち位置を測りたくなった。
-              </div>
-              <div class="ba-box after">
-                <span class="ba-label">AFTER</span>
-                自分の場合、作業に過集中すると俯瞰そのものが消える。だから「自分で頑張る」んじゃなく、<strong>外に見張りや俯瞰の仕組みを置く（間にモノを挿す）第 3 の型</strong>なんだと腑に落ちた。
-              </div>
-            </div>
-            <p class="shift-note">
-              Zenn の人気記事を読んで、AI と「俺はいまどこに立ってるのか」を過去の自分の発言ログと照らし合わせて検証した回。記事の骨組み（説明深度の錯覚・停止条件の違い）には頷きつつ、「深く問い直せるかは根性じゃなく、人間相手には不可能な 20 往復が AI ならできるコスト差では？」「下がる話ばかりじゃなく、足りない側が良くなるために使う方向もあるはず」と前提を疑い直したことで、自分の設計方針がハッキリ言語化できた。
-            </p>
-            <blockquote class="shift-quote">
-              自分のことだけになるとほんとに何も出来ない。そこにメモやら、他人やら、AI やら、別の要素が間に挿さって初めて俯瞰できる。
-            </blockquote>
-            <div class="shift-source">
-              きっかけ記事: <a href="https://zenn.dev/pdfractal/articles/373be6a9de3e8c" target="_blank" rel="noopener noreferrer">なぜ、AIは頭が良い人が使うとより頭が良くなるのに、頭が悪い人が使うとより頭が悪くなるのか？（Zenn / pdfractal 氏）</a>
-            </div>
+      <!-- AI View Cards (JSON driven) -->
+      <div class="collection-toolbar" aria-label="AI 観ノートの絞り込みと検索">
+        <div class="toolbar-row">
+          <div class="filter-bar" id="aiViewFilters" role="tablist" aria-label="AI 観カテゴリ"></div>
+          <div class="toolbar-tools">
+            <label class="search-box">
+              <span class="sr-only">AI 観を検索</span>
+              <input type="search" id="aiViewSearch" class="search-input" placeholder="キーワード検索（例: ハーネス、楽しさ）" />
+            </label>
+            <span class="toolbar-count" id="aiViewCount">読み込み中....</span>
           </div>
-        </details>
-
-        <details class="sb-soft-card shift-item">
-          <summary>
-            <div class="shift-summary-main">
-              <div class="shift-meta">
-                <span class="sb-pill sb-pill--leaf">実体験ログ</span>
-                <span class="shift-date">2026-12-01</span>
-              </div>
-              <h3 class="shift-title">自分の疑問をそのまま Gemini と壁打ちして出したら、5.9 万表示のお助け Q&amp;A になった</h3>
-            </div>
-            <span class="shift-toggle">くわしく見る</span>
-          </summary>
-          <div class="shift-body">
-            <div class="shift-ba">
-              <div class="ba-box before">
-                <span class="ba-label">BEFORE</span>
-                「自分の勉強」と「みんなに向けた発信・ツール紹介」は別の重い作業だと思っていて、ツール告知単体だとなかなか届かなかった。
-              </div>
-              <div class="ba-box after">
-                <span class="ba-label">AFTER</span>
-                自分が詰まった疑問を AI と壁打ちして分解すると、<strong>その疑問自体がそのまま「みんなが知りたかった Q&amp;A」になる</strong>と体感。学びと創作が 1 本に繋がった。
-              </div>
-            </div>
-            <p class="shift-note">
-              MMD モーション・振付・楽曲の 3 権利について「これ実際どうなんだろ....」と曖昧だった疑問をクラウドの Gemini にそのまま投げて壁打ちし、自分の疑問がそのまま Q になる形で公開。結果、同日夜に出した自作ツール告知の約 100 倍（59,151 表示・269 ブックマーク）届き、「勉強しながら誰かを助ける」一番無理のない循環が見つかった。
-            </p>
-            <div class="shift-source">
-              実物ポスト: <a href="https://x.com/sebanne_1225/status/2127684447458001024" target="_blank" rel="noopener noreferrer">MMD モーション・振付・楽曲 3 権利 Q&amp;A（X）</a>
-            </div>
-          </div>
-        </details>
-
-        <details class="sb-soft-card shift-item">
-          <summary>
-            <div class="shift-summary-main">
-              <div class="shift-meta">
-                <span class="sb-pill sb-pill--orange">動画起点</span>
-                <span class="shift-date">2026-12-03</span>
-              </div>
-              <h3 class="shift-title">「物事分解 4 つの型」を知って、AI との会話を『すり合わせ』と『分解・学習』の 2 軸に分けた</h3>
-            </div>
-            <span class="shift-toggle">くわしく見る</span>
-          </summary>
-          <div class="shift-body">
-            <div class="shift-ba">
-              <div class="ba-box before">
-                <span class="ba-label">BEFORE</span>
-                構造そのものが分からない場面でも、いつもの「選択肢を出してもらってすり合わせる」流れを回してしまい、選べずに止まることがあった。
-              </div>
-              <div class="ba-box after">
-                <span class="ba-label">AFTER</span>
-                「分からん」の時はすり合わせを止めて<strong>分解・学習モード</strong>へ切り替える運用に。1 往復で 100% 目指さず、1 層目を固めてから次へ進むやり方がしっくり来た。
-              </div>
-            </div>
-            <p class="shift-note">
-              田中悠斗氏のインタビュー動画から、①混ぜずに箱分けする ②階層（レイヤー）を縦に掘る ③長期・中期・短期で分ける ④分かった分だけ 1 層目を確定して次を問う、という分解の型を抽出。さらに「自分のための実験が、スケールを変えて誰かのための配布へ入れ子で繋がる」という姿勢にも強く共鳴した。
-            </p>
-            <div class="shift-source">
-              きっかけ動画: <a href="https://www.youtube.com/watch?v=xfp3bMASd0k" target="_blank" rel="noopener noreferrer">田中悠斗氏インタビュー後編（ヒトトナリよろしいですか?）</a> ／ <a href="https://www.youtube.com/watch?v=L1pLC_uZbaA" target="_blank" rel="noopener noreferrer">前編</a>
-            </div>
-          </div>
-        </details>
-
-        <details class="sb-soft-card shift-item">
-          <summary>
-            <div class="shift-summary-main">
-              <div class="shift-meta">
-                <span class="sb-pill sb-pill--orange">投稿起点</span>
-                <span class="shift-date">2026-12-03</span>
-              </div>
-              <h3 class="shift-title">「熱量と遊び心を掘る」＆ AI 時代に“自分の基地”を作って相互リンクする決断</h3>
-            </div>
-            <span class="shift-toggle">くわしく見る</span>
-          </summary>
-          <div class="shift-body">
-            <div class="shift-ba">
-              <div class="ba-box before">
-                <span class="ba-label">BEFORE</span>
-                X・BOOTH・note・GitHub に活動がバラバラに散っていて、どこから入っても全体が見えなかった。
-              </div>
-              <div class="ba-box after">
-                <span class="ba-label">AFTER</span>
-                SNS の枠に合わせ切るんじゃなく、<strong>自分の世界観と工房デザインのまま置ける個人ポートフォリオ（このサイト）</strong>を建てて、クリエイター同士で相互リンクする場所にした。
-              </div>
-            </div>
-            <p class="shift-note">
-              <code>@studio_yebisu</code> 氏の「金を追うな、価値を掘れ（そして最後にオチで肩の力を抜く）」姿勢と、<code>@nayuengin</code> 氏の「AI × Cloudflare の時代にもう一度、個人 HP を基地にして相互リンクする文化を」という呼びかけが同じ日に刺さり、その勢いでデザイン統一（案 B：ウォーム・アトリエ）とこの基地の立ち上げへ動いた。
-            </p>
-            <div class="shift-source">
-              きっかけ投稿:
-              <a href="https://x.com/studio_yebisu/status/2128271495998865592" target="_blank" rel="noopener noreferrer">@studio_yebisu 氏</a> ／
-              <a href="https://x.com/nayuengin/status/2128274443101450369" target="_blank" rel="noopener noreferrer">@nayuengin 氏</a>
-            </div>
-          </div>
-        </details>
-
+        </div>
       </div>
+
+      <div class="ai-views-grid" id="aiViewsGrid">
+        <div class="empty-state">AI 観ノートを読み込み中....</div>
+      </div>
+      <div class="load-more-wrap" id="aiViewsMoreWrap"></div>
+      <noscript>
+        <p class="empty-state">AI 観ノートの一覧表示には JavaScript が必要です（正本データ: <code>./data/ai-views.json</code>）。</p>
+      </noscript>
+    </section>
+
+    <!-- ==================== PERSONAL SHIFT LOG ==================== -->
+    <section id="ai-shifts">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">Personal Shift Log</div>
+          <h2>自分の変化ログ（BEFORE → AFTER）</h2>
+          <p class="sec-desc">
+            記事・動画・AI とのやり取りをきっかけに、自分の見方や行動がひっくり返った出来事をそのまま残している棚です。気になる回をクリックして開けます。
+          </p>
+        </div>
+      </div>
+
+      <div class="collection-toolbar" aria-label="変化ログの絞り込みと操作">
+        <div class="toolbar-row">
+          <div class="filter-bar" id="shiftFilters" role="tablist" aria-label="変化ログのきっかけ"></div>
+          <div class="toolbar-tools">
+            <label class="search-box">
+              <span class="sr-only">変化ログを検索</span>
+              <input type="search" id="shiftSearch" class="search-input" placeholder="変化ログを検索（例: 分解、Grok）" />
+            </label>
+            <span class="toolbar-count" id="shiftCount">読み込み中....</span>
+          </div>
+        </div>
+        <div class="toolbar-actions">
+          <button type="button" class="sub-chip" id="shiftSortBtn">並び順: 新しい順 ↓</button>
+          <button type="button" class="sub-chip" id="shiftExpandAllBtn">すべて開く</button>
+          <button type="button" class="sub-chip" id="shiftCollapseAllBtn">すべて閉じる</button>
+        </div>
+      </div>
+
+      <div class="shifts-list" id="shiftsList">
+        <div class="empty-state">変化ログを読み込み中....</div>
+      </div>
+      <div class="load-more-wrap" id="shiftsMoreWrap"></div>
+      <noscript>
+        <p class="empty-state">変化ログの一覧表示には JavaScript が必要です（正本データ: <code>./data/shifts.json</code>）。</p>
+      </noscript>
+      <!-- SEB-38: AI生タイムラインをここへ追加予定 -->
     </section>
 
     <!-- ==================== RECOMMENDED SHELF ==================== -->
@@ -596,21 +542,32 @@
           <div class="sec-eyebrow">Recommended Shelf</div>
           <h2>工房のおすすめ棚（↓おもろい）</h2>
           <p class="sec-desc">
-            「これおもろいから読んでみて」と手元に置いている記事や動画の本棚。これから少しずつ棚を埋めていきます。
+            「これおもろいから観て・読んでみて！」と手元に置いている動画・記事・ツールの本棚。特に刺さった 3 本には「★ イチオシ」を付けています。
           </p>
         </div>
       </div>
 
-      <div class="shelf-grid">
-        <article class="sb-soft-card shelf-card">
-          <span class="sb-pill">Zenn 記事</span>
-          <h3>なぜ、AIは頭が良い人が使うとより頭が良くなるのに、頭が悪い人が使うとより頭が悪くなるのか？</h3>
-          <p>
-            X のプロフィールにずっと貼ってた記事。AI との距離感を自分の言葉で考え直す一番のきっかけになった 1 本。
-          </p>
-          <a class="btn btn--subtle" href="https://zenn.dev/pdfractal/articles/373be6a9de3e8c" target="_blank" rel="noopener noreferrer">記事を読む →</a>
-        </article>
+      <div class="collection-toolbar" aria-label="おすすめ棚の絞り込みと検索">
+        <div class="toolbar-row">
+          <div class="filter-bar" id="shelfCatFilters" role="tablist" aria-label="おすすめ棚ジャンル"></div>
+          <div class="toolbar-tools">
+            <label class="search-box">
+              <span class="sr-only">おすすめ棚を検索</span>
+              <input type="search" id="shelfSearch" class="search-input" placeholder="タイトル・感想を検索（例: 赤ペン、落合）" />
+            </label>
+            <span class="toolbar-count" id="shelfCount">読み込み中....</span>
+          </div>
+        </div>
+        <div class="toolbar-actions" id="shelfMediaFilters" aria-label="媒体フィルタ"></div>
       </div>
+
+      <div class="shelf-grid" id="shelfGrid">
+        <div class="empty-state">おすすめ棚を読み込み中....</div>
+      </div>
+      <div class="load-more-wrap" id="shelfMoreWrap"></div>
+      <noscript>
+        <p class="empty-state">おすすめ棚の一覧表示には JavaScript が必要です（正本データ: <code>./data/shelf.json</code>）。</p>
+      </noscript>
     </section>
 
     <!-- ==================== MUTUAL LINKS & 88x31 ==================== -->
@@ -700,6 +657,8 @@
       </div>
     </div>
   </footer>
+
+  <button type="button" id="backToTop" class="back-to-top" aria-label="ページ上部へ戻る">↑ トップへ</button>
 
   <script src="./app.js"></script>
 </body>

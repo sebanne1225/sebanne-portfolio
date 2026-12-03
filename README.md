@@ -18,11 +18,15 @@ sebanne-portfolio/
 │   └── build_assets.py            # tokens.css 同期 + banner-88x31.png / og-card.png 生成
 └── public/                        # Cloudflare Pages の公開ディレクトリ（ビルド不要）
     ├── _headers                   # Cloudflare Pages セキュリティ・キャッシュヘッダー
-    ├── index.html                 # ポートフォリオ本体（Works / AI観・変化ログ / おすすめ棚 / 相互リンク）
+    ├── index.html                 # ポートフォリオ本体（Works / AI観 / 変化ログ / おすすめ棚 / 相互リンク）
     ├── design-guide.html          # 共通デザインシステム確認用ショーケース
     ├── design-tokens.css          # design-system/tokens.css の同期コピー
     ├── styles.css                 # ポートフォリオ用スタイル
-    ├── app.js                     # カテゴリフィルタ・ワンクリックコピー
+    ├── app.js                     # フィルタ・検索・段階表示・JSON 描画・ワンクリックコピー
+    ├── data/                      # コンテンツデータ（JSON 追記だけで更新可能）
+    │   ├── ai-views.json          # AI 観ノート一覧
+    │   ├── shifts.json            # 自分の変化ログ（BEFORE → AFTER）
+    │   └── shelf.json             # おすすめ棚（↓おもろい）
     └── assets/
         ├── favicon.svg
         ├── banner-88x31.svg / .png
