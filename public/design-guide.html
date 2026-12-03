@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Design System — Sebanne Warm Atelier（案 B）</title>
+<link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="./design-tokens.css" />
+<link rel="stylesheet" href="./styles.css" />
+<style>
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 12px;
+  }
+  .swatch-card {
+    padding: 12px;
+  }
+  .swatch-chip {
+    height: 62px;
+    border-radius: 10px;
+    border: 1.5px solid var(--sb-border-strong);
+    margin-bottom: 10px;
+  }
+  .swatch-name {
+    font-weight: 800;
+    font-size: 13.5px;
+    color: var(--sb-ink);
+  }
+  .swatch-hex {
+    font-family: var(--sb-font-mono);
+    font-size: 12px;
+    color: var(--sb-brown);
+  }
+  .swatch-use {
+    font-size: 12px;
+    color: var(--sb-ink-2);
+    margin-top: 4px;
+  }
+  .media-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  @media (max-width: 780px) {
+    .media-grid { grid-template-columns: 1fr; }
+  }
+  .media-box {
+    padding: 18px 20px;
+  }
+  .media-box h3 {
+    margin: 0 0 8px;
+    font-family: var(--sb-font-display);
+    font-size: 17px;
+  }
+  .media-box p {
+    margin: 0 0 12px;
+    font-size: 13.5px;
+    color: var(--sb-ink-2);
+  }
+  .booth-mini-demo {
+    aspect-ratio: 1 / 1;
+    max-width: 340px;
+    margin: 0 auto;
+    padding: 16px;
+    border-radius: 16px;
+    background-color: var(--sb-cream);
+    background-image: radial-gradient(circle at 1px 1px, var(--sb-dot-color) 1.1px, transparent 1.6px);
+    background-size: 16px 16px;
+    border: 2.5px solid var(--sb-ink);
+    box-shadow: 5px 5px 0 var(--sb-ink);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .booth-mini-top {
+    font-family: var(--sb-font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--sb-brown);
+  }
+  .booth-mini-mid {
+    background: var(--sb-paper);
+    border: 2px solid var(--sb-ink);
+    border-radius: 12px;
+    box-shadow: 3px 3px 0 var(--sb-ink);
+    padding: 14px;
+    text-align: center;
+  }
+  .booth-mini-mid strong {
+    display: block;
+    font-family: var(--sb-font-display);
+    font-size: 20px;
+  }
+  .booth-mini-mid span {
+    font-size: 12px;
+    color: var(--sb-ink-2);
+  }
+  .booth-mini-mat {
+    margin-top: 10px;
+    background: #ffffff;
+    border: 1.5px solid var(--sb-border-soft);
+    border-radius: 8px;
+    padding: 8px;
+    font-size: 11.5px;
+    color: #3a527a;
+    background-image: linear-gradient(120deg, #e9f5ff, #fdecf5);
+  }
+  .booth-mini-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--sb-ink);
+    color: var(--sb-cream);
+    padding: 7px 12px;
+    border-radius: 10px;
+    font-size: 11.5px;
+    font-weight: 800;
+  }
+</style>
+</head>
+<body class="sb-atelier-bg">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark"><img src="./assets/favicon.svg" alt="" width="22" height="22" /></span>
+        <span>sebanne studio</span>
+        <span class="brand-sub">Design System</span>
+      </a>
+      <nav class="site-nav" aria-label="ページ移動">
+        <a href="./index.html">← ポートフォリオへ戻る</a>
+        <a href="#palette">パレット</a>
+        <a href="#media">3媒体統一ルール</a>
+        <a href="#mat">パステル画像ルール</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="sb-craft-box hero-card">
+      <span class="hero-eyebrow"><i></i>SEBANNE WARM ATELIER / PLAN B v1.0</span>
+      <h1 class="hero-title">せばんぬ共通デザインルール<small>ウォーム・アトリエ統一型</small></h1>
+      <div class="hero-swoosh"></div>
+      <p class="hero-bio">
+        個人ポートフォリオ・BOOTH サムネ・X 記事ヘッダー・88×31 相互リンクバナーまでを「クリーム方眼 × 紙カード × こげ茶のクラフト影 × オレンジ＆葉緑」で 1 系統に揃える共通ルールです。正本は <code>design-system/tokens.json</code> と <code>tokens.css</code> にまとめています。
+      </p>
+    </section>
+
+    <section id="palette">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">Color Palette</div>
+          <h2>共通カラーパレット</h2>
+        </div>
+      </div>
+      <div class="swatch-grid">
+        <div class="sb-soft-card swatch-card">
+          <div class="swatch-chip" style="background:#FBF3E4"></div>
+          <div class="swatch-name">クリーム背景</div>
+          <div class="swatch-hex">#FBF3E4</div>
+          <div class="swatch-use">全体地色＋18px ドット方眼</div>
+        </div>
+        <div class="sb-soft-card swatch-card">
+          <div class="swatch-chip" style="background:#FFF9EE"></div>
+          <div class="swatch-name">紙カード</div>
+          <div class="swatch-hex">#FFF9EE</div>
+          <div class="swatch-use">主役カード・記事面・モーダル</div>
+        </div>
+        <div class="sb-soft-card swatch-card">
+          <div class="swatch-chip" style="background:#3B2A1E"></div>
+          <div class="swatch-name">こげ茶インク</div>
+          <div class="swatch-hex">#3B2A1E</div>
+          <div class="swatch-use">文字・主要枠線・クラフトハード影</div>
+        </div>
+        <div class="sb-soft-card swatch-card">
+          <div class="swatch-chip" style="background:#E08A4B"></div>
+          <div class="swatch-name">オレンジ（主差し色）</div>
+          <div class="swatch-hex">#E08A4B</div>
+          <div class="swatch-use">主要ボタン・波線・強調バッジ</div>
+        </div>
+        <div class="sb-soft-card swatch-card">
+          <div class="swatch-chip" style="background:#9CB87A"></div>
+          <div class="swatch-name">葉緑（副差し色）</div>
+          <div class="swatch-hex">#9CB87A</div>
+          <div class="swatch-use">無料・VCC対応・変化後バッジ</div>
+        </div>
+        <div class="sb-soft-card swatch-card">
+          <div class="swatch-chip" style="background:linear-gradient(135deg,#E2C7AA,#C9A47E)"></div>
+          <div class="swatch-name">キャラメル外枠</div>
+          <div class="swatch-hex">#E2C7AA → #C9A47E</div>
+          <div class="swatch-use">X 記事ヘッダー（5:2）の周囲帯</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="media">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">Cross-Media</div>
+          <h2>3 媒体＋ミニバナーの統一展開</h2>
+        </div>
+      </div>
+      <div class="media-grid">
+        <article class="sb-soft-card media-box">
+          <h3>① BOOTH サムネ（1080×1080）</h3>
+          <p>青ピンクが多い BOOTH 一覧で一目で「せばんぬのツール」と分かる工房枠。実寸テンプレートは <code>design-system/templates/booth-thumbnail.html</code>。</p>
+          <div class="booth-mini-demo">
+            <div class="booth-mini-top">SEBANNE CRAFT / NDMF</div>
+            <div class="booth-mini-mid">
+              <strong>Passive Filter</strong>
+              <span>他人視点の出っぱなし防止</span>
+              <div class="booth-mini-mat">白紙マット枠で青ピンク系スクショも自然に馴染む</div>
+            </div>
+            <div class="booth-mini-foot">
+              <span>VCC / ALCOM 対応</span>
+              <span style="color:#F0B47A">無料 ¥0</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="sb-soft-card media-box">
+          <h3>② X 記事ヘッダー（1500×600 / 5:2）</h3>
+          <p>現行の Warm ヘッダーを正本に統一。<code>design-system/templates/generate_x_header.py</code> が <code>tokens.json</code> を直読して PNG を生成します。</p>
+          <div class="sb-photo-mat">
+            <img src="./assets/sample-x-header.png" alt="X 記事ヘッダー生成サンプル" />
+          </div>
+          <h3 style="margin-top:18px">③ OGP カード（1200×630）＆ 88×31 バナー</h3>
+          <div class="sb-photo-mat" style="margin-bottom:12px">
+            <img src="./assets/og-card.png" alt="ポートフォリオ OGP カード" />
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+            <img src="./assets/banner-88x31.png" alt="88x31 ミニバナー" width="88" height="31" />
+            <span style="font-size:12.5px;color:var(--sb-ink-2)">実寸 88×31 PNG / SVG を両方用意</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="mat">
+      <div class="sb-soft-card media-box">
+        <h3>パステル・青ピンク系スクショの「白紙マット枠」ルール</h3>
+        <p style="margin-bottom:0">
+          VRChat のアバタースクショや Unity 画面をクリーム背景へ直置きせず、<code>.sb-photo-mat</code>（白背景 <code>#FFFFFF</code> ＋ 8px 余白 ＋ 淡枠 <code>#DFC4A0</code>）で 1 枚額装します。チェキ台紙のように視覚的なワンクッションができ、暖色統一のままどんなアバター画像も綺麗に載せられます。
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>Sebanne Warm Atelier Design System v1.0</span>
+      <div class="footer-links">
+        <a href="./index.html">ポートフォリオトップへ戻る</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

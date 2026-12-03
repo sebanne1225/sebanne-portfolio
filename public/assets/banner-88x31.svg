@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 31" width="88" height="31">
+  <rect x="0.75" y="0.75" width="86.5" height="29.5" rx="4" fill="#FBF3E4" stroke="#3B2A1E" stroke-width="1.5"/>
+  <rect x="3" y="3" width="12" height="25" rx="2.5" fill="#E08A4B" stroke="#3B2A1E" stroke-width="1"/>
+  <circle cx="9" cy="11" r="2.6" fill="#FFF9EE" stroke="#3B2A1E" stroke-width="0.9"/>
+  <circle cx="9" cy="21" r="2.2" fill="#9CB87A" stroke="#3B2A1E" stroke-width="0.9"/>
+  <text x="20" y="15.5" font-family="'Zen Maru Gothic','M PLUS Rounded 1c',sans-serif" font-size="11.5" font-weight="900" fill="#3B2A1E" letter-spacing="0.2">sebanne</text>
+  <text x="20.5" y="25.5" font-family="'JetBrains Mono',monospace" font-size="6.8" font-weight="700" fill="#8B5A3C" letter-spacing="0.6">ATELIER</text>
+  <circle cx="79" cy="23" r="2.5" fill="#9CB87A"/>
+</svg>

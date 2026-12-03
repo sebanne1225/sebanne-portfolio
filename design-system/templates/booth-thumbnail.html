@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BOOTH サムネ統一テンプレート（案 B：ウォーム・アトリエ）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=M+PLUS+Rounded+1c:wght@500;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../tokens.css" />
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 24px;
+    background: #231C17;
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+    font-family: var(--sb-font-body);
+  }
+  .toolbar {
+    color: #FBF3E4; font-size: 13px; display: flex; gap: 10px; align-items: center;
+    background: #3B2A1E; padding: 8px 16px; border-radius: 999px;
+  }
+  .toolbar code { font-family: var(--sb-font-mono); color: #F0B47A; }
+
+  /* 1080x1080 BOOTH Canvas (scaled down visually via zoom if needed, actual DOM is 1080x1080) */
+  .booth-frame {
+    width: 1080px;
+    height: 1080px;
+    position: relative;
+    overflow: hidden;
+    background-color: var(--sb-cream);
+    background-image: radial-gradient(circle at 1px 1px, var(--sb-dot-color) 1.2px, transparent 1.8px);
+    background-size: 18px 18px;
+    color: var(--sb-ink);
+    border: 8px solid var(--sb-ink);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 44px 52px 42px;
+  }
+  .blob {
+    position: absolute; border-radius: 50%; filter: blur(46px); opacity: 0.5; pointer-events: none;
+  }
+  .blob.a { width: 480px; height: 480px; background: #F4C892; top: -170px; right: -150px; }
+  .blob.b { width: 420px; height: 420px; background: #EFD9B6; bottom: -160px; left: -130px; }
+
+  .top-meta {
+    position: relative; z-index: 2;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--sb-font-mono); font-size: 18px; font-weight: 700; color: var(--sb-brown);
+    letter-spacing: 0.06em;
+  }
+  .top-meta .dot {
+    display: inline-block; width: 9px; height: 9px; border-radius: 50%;
+    background: var(--sb-orange); margin: 0 10px; vertical-align: 1px;
+  }
+
+  .hero-block {
+    position: relative; z-index: 2;
+    text-align: center;
+    margin-top: 6px;
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 7px 20px; border-radius: 999px;
+    background: var(--sb-paper); border: 2px solid var(--sb-border-soft);
+    color: var(--sb-brown); font-size: 20px; font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .eyebrow i {
+    display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--sb-orange);
+  }
+  .title {
+    margin: 0;
+    font-family: var(--sb-font-display);
+    font-weight: 900; font-size: 92px; line-height: 1.02;
+    color: var(--sb-ink); letter-spacing: -0.015em;
+  }
+  .title em { font-style: normal; color: var(--sb-brown); }
+  .swoosh {
+    width: 460px; height: 18px; margin: 10px auto 12px;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 18'><path d='M4 13 C 135 2, 270 2, 395 9 S 510 14, 516 7' fill='none' stroke='%23E08A4B' stroke-width='5' stroke-linecap='round'/></svg>") center/contain no-repeat;
+  }
+  .catch {
+    font-size: 32px; font-weight: 700; color: var(--sb-ink-2);
+  }
+  .catch b {
+    color: var(--sb-brown-deep);
+    background: linear-gradient(transparent 62%, #F7D9A8 62%);
+    padding: 0 6px;
+  }
+
+  /* Center showcase card with White Paper Mat for pastel/Unity screenshots */
+  .showcase-card {
+    position: relative; z-index: 2;
+    background: var(--sb-paper);
+    border: 3px solid var(--sb-ink);
+    border-radius: 26px;
+    box-shadow: 8px 8px 0 var(--sb-ink);
+    padding: 22px 26px;
+    margin: 18px 0;
+  }
+  .showcase-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 12px; margin-bottom: 16px;
+    border-bottom: 2px dashed var(--sb-line);
+    font-weight: 800; font-size: 20px; color: var(--sb-ink);
+  }
+  .showcase-head .badge {
+    padding: 4px 14px; border-radius: 999px; font-size: 16px;
+    background: var(--sb-tint-leaf); color: var(--sb-leaf-deep);
+    border: 1.5px solid #B7CE9A;
+  }
+  .mat-stage {
+    background: #FFFFFF;
+    border: 2px solid var(--sb-border-soft);
+    border-radius: 16px;
+    padding: 18px 22px;
+    min-height: 290px;
+    display: flex; flex-direction: column; justify-content: center; gap: 14px;
+  }
+  .sample-bar-row {
+    display: flex; align-items: center; gap: 14px;
+    font-size: 20px; font-weight: 700; color: var(--sb-ink);
+  }
+  .sample-bar-label { width: 210px; flex-shrink: 0; }
+  .sample-bar-track {
+    flex: 1; height: 28px; border-radius: 999px;
+    background: var(--sb-cream); border: 2px solid var(--sb-ink); overflow: hidden;
+  }
+  .sample-bar-fill { height: 100%; background: var(--sb-orange); }
+  .sample-bar-fill.leaf { background: var(--sb-leaf); }
+  .sample-bar-val { width: 96px; text-align: right; font-family: var(--sb-font-mono); color: var(--sb-brown); }
+
+  /* Feature strip + footer */
+  .feat-grid {
+    position: relative; z-index: 2;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  }
+  .feat-item {
+    background: var(--sb-paper);
+    border: 2px solid var(--sb-border-soft);
+    border-radius: 18px;
+    padding: 16px 18px;
+  }
+  .feat-item strong {
+    display: block; font-size: 21px; color: var(--sb-ink); margin-bottom: 4px;
+  }
+  .feat-item span { font-size: 16px; color: var(--sb-ink-2); font-weight: 500; }
+
+  .foot-bar {
+    position: relative; z-index: 2;
+    margin-top: 16px;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 22px;
+    background: var(--sb-ink); color: var(--sb-cream);
+    border-radius: 16px;
+    font-size: 20px; font-weight: 800;
+  }
+  .foot-bar .price {
+    background: var(--sb-orange); color: var(--sb-paper);
+    padding: 4px 16px; border-radius: 999px; font-size: 19px;
+  }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <span>BOOTH 1080×1080 統一テンプレート（案 B）</span>
+    <span>|</span>
+    <span>スクショを貼る場合は <code>.mat-stage</code> の中に <code>&lt;img&gt;</code> を入れるだけで白紙マット枠が効きます</span>
+  </div>
+
+  <div class="booth-frame" id="boothCanvas">
+    <div class="blob a"></div>
+    <div class="blob b"></div>
+
+    <div class="top-meta">
+      <span>SEBANNE CRAFT <span class="dot"></span> VRChat / NDMF</span>
+      <span>VCC / ALCOM READY</span>
+    </div>
+
+    <div class="hero-block">
+      <div class="eyebrow"><i></i><span>VRChat アバター改変 無料ツール</span></div>
+      <h1 class="title">ExParam <em>Manager</em></h1>
+      <div class="swoosh"></div>
+      <div class="catch">256bit の内訳を見える化して、<b>非破壊で軽くする</b>。</div>
+    </div>
+
+    <div class="showcase-card">
+      <div class="showcase-head">
+        <span>Expression Parameters 内訳（プレビュー差し替え枠）</span>
+        <span class="badge">NDMF 非破壊・外せば元通り</span>
+      </div>
+      <!-- パステル系・アバタースクショを貼る時はこの .mat-stage 内に <img style="width:100%;border-radius:10px" /> を置く -->
+      <div class="mat-stage">
+        <div class="sample-bar-row">
+          <div class="sample-bar-label">衣装トグル群</div>
+          <div class="sample-bar-track"><div class="sample-bar-fill" style="width:74%"></div></div>
+          <div class="sample-bar-val">112 bit</div>
+        </div>
+        <div class="sample-bar-row">
+          <div class="sample-bar-label">ギミック・小物</div>
+          <div class="sample-bar-track"><div class="sample-bar-fill" style="width:52%"></div></div>
+          <div class="sample-bar-val">80 bit</div>
+        </div>
+        <div class="sample-bar-row">
+          <div class="sample-bar-label">削減後（非破壊）</div>
+          <div class="sample-bar-track"><div class="sample-bar-fill leaf" style="width:36%"></div></div>
+          <div class="sample-bar-val">-64 bit</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feat-grid">
+      <div class="feat-item">
+        <strong>1. ひと目で逆引き</strong>
+        <span>どれが何 bit 食ってるか一覧表示</span>
+      </div>
+      <div class="feat-item">
+        <strong>2. 非破壊で削減</strong>
+        <span>削除も「自分だけ化」も安全に</span>
+      </div>
+      <div class="feat-item">
+        <strong>3. VCC 一括導入</strong>
+        <span>VPM 登録だけでいつでも最新版</span>
+      </div>
+    </div>
+
+    <div class="foot-bar">
+      <span>sebanne studio / MIT License</span>
+      <span class="price">無料（¥0） / v0.1.0</span>
+    </div>
+  </div>
+</body>
+</html>

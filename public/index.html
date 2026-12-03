@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>せばんぬ（sebanne studio）— VRChat ツール・AI 観・個人工房</title>
+<meta name="description" content="本業は運転手、趣味で VRChat の非破壊無料ツール開発・改変お助け・AI 実験をしているせばんぬの個人ポートフォリオ工房。作品展示、AI 観と自分の変化ログ、相互リンク。" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://sebanne.pages.dev/" />
+<meta property="og:title" content="せばんぬ（sebanne studio）— VRChat ツール・AI 観・個人工房" />
+<meta property="og:description" content="自分の「これ面倒だな....」を実験して形にし、ついでにみんなへ配る個人工房。VRChat 無料ツール・AI 観＆変化ログ・相互リンク。" />
+<meta property="og:image" content="https://sebanne.pages.dev/assets/og-card.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:creator" content="@sebanne_1225" />
+<link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="./design-tokens.css" />
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="sb-atelier-bg">
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark"><img src="./assets/favicon.svg" alt="" width="22" height="22" /></span>
+        <span>sebanne studio</span>
+        <span class="brand-sub">Warm Atelier</span>
+      </a>
+      <nav class="site-nav" aria-label="サイト内ナビゲーション">
+        <a href="#works">Works</a>
+        <a href="#ai-shifts">AI観・変化ログ</a>
+        <a href="#shelf">おすすめ棚</a>
+        <a href="#links">相互リンク</a>
+        <a href="./design-guide.html">Design</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+
+    <!-- ==================== HERO ==================== -->
+    <section aria-label="プロフィール">
+      <div class="hero-grid">
+        <div class="sb-craft-box hero-card">
+          <span class="hero-eyebrow"><i></i>VRChat 非破壊ツール / 改変お助け / AI 実験 / 音楽</span>
+          <h1 class="hero-title">せばんぬ<small>@sebanne_1225</small></h1>
+          <div class="hero-swoosh" aria-hidden="true"></div>
+          <p class="hero-lead">
+            自分の「これ面倒だな....」を実験して形にし、<mark>ついでにみんなへ配る個人工房</mark>。
+          </p>
+          <p class="hero-bio">
+            本業は運転手、趣味で VRChat 向けの無料・非破壊（NDMF）ツールを作ったり、改変のお助けや AI との試行錯誤をまとめたりしてる人です。音楽も好き。基本独り言、常に前提を疑おう。
+          </p>
+
+          <!-- YouTube チャンネルリンクは動画投稿完了後にここへ追加する -->
+          <div class="btn-row">
+            <a class="btn btn--primary" href="https://sebanne1225.github.io/sebanne-listing/" target="_blank" rel="noopener noreferrer">
+              VPM で全 9 ツールを見る
+            </a>
+            <a class="btn" href="https://sebanne.booth.pm/" target="_blank" rel="noopener noreferrer">BOOTH</a>
+            <a class="btn" href="https://note.com/sebanne" target="_blank" rel="noopener noreferrer">note</a>
+            <a class="btn" href="https://x.com/sebanne_1225" target="_blank" rel="noopener noreferrer">X</a>
+            <a class="btn" href="https://github.com/sebanne1225" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+
+        <aside class="sb-craft-box status-card" aria-label="工房メモ">
+          <div>
+            <div class="status-head">
+              <h2>いまの工房メモ</h2>
+              <span class="sb-pill sb-pill--leaf">OPEN</span>
+            </div>
+            <ul class="status-list" style="margin-top:12px">
+              <li>
+                <span class="k">VPM 配布ツール</span>
+                <span class="v">9 packages</span>
+              </li>
+              <li>
+                <span class="k">BOOTH 無料配布</span>
+                <span class="v">¥0 (+任意おやつ)</span>
+              </li>
+              <li>
+                <span class="k">いまの関心</span>
+                <span class="v">VRC × AI × 音楽</span>
+              </li>
+              <li>
+                <span class="k">相互リンク</span>
+                <span class="v">いつでも歓迎</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="vpm-strip">
+            <div class="vpm-strip-label">VCC / ALCOM 一括導入用 VPM URL</div>
+            <div class="vpm-copy-row">
+              <div class="vpm-url" id="vpmUrlText">https://sebanne1225.github.io/sebanne-listing/index.json</div>
+              <button type="button" class="btn btn--subtle" data-copy-target="vpmUrlText" data-feedback="vpmCopyMsg">コピー</button>
+            </div>
+            <div class="copy-feedback" id="vpmCopyMsg" aria-live="polite"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== WORKS ==================== -->
+    <section id="works">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">Works Gallery</div>
+          <h2>作ったもの展示室</h2>
+          <p class="sec-desc">
+            VRChat アバター改変の面倒を減らす非破壊ツール（VPM 全 9 本＋対応ギミック）と、AI・Web の実験ツール、実録記事を並べています。
+          </p>
+        </div>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="作品カテゴリ切替">
+        <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">ぜんぶ (16)</button>
+        <button type="button" class="filter-btn" data-filter="vrc" role="tab" aria-selected="false">VRChat ツール・ギミック (10)</button>
+        <button type="button" class="filter-btn" data-filter="ai" role="tab" aria-selected="false">AI・Web 実験 (2)</button>
+        <button type="button" class="filter-btn" data-filter="writing" role="tab" aria-selected="false">記事・お助け (4)</button>
+      </div>
+
+      <div class="works-grid" id="worksGrid">
+        <!-- Featured 4 -->
+        <article class="sb-soft-card work-card is-featured" data-cat="vrc">
+          <div class="work-top">
+            <div class="work-badges">
+              <span class="sb-pill sb-pill--orange">イチオシ</span>
+              <span class="sb-pill sb-pill--leaf">無料 / NDMF</span>
+              <span class="sb-pill">VPM</span>
+            </div>
+            <span class="work-ver">v0.1.0</span>
+          </div>
+          <h3>ExParam Manager</h3>
+          <p>
+            VRChat アバターの Expression Parameters（256bit）を Prefab 別グラフと円メニューで可視化・逆引き。使わない項目を非破壊で削除・自分だけ化（非同期化）できるツール。
+          </p>
+          <div class="work-actions">
+            <a class="btn btn--subtle" href="https://sebanne.booth.pm/items/9271639" target="_blank" rel="noopener noreferrer">BOOTH</a>
+            <a class="btn btn--subtle" href="https://github.com/sebanne1225/exparam-manager" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </article>
+
+        <article class="sb-soft-card work-card is-featured" data-cat="vrc">
+          <div class="work-top">
+            <div class="work-badges">
+              <span class="sb-pill sb-pill--orange">定番</span>
+              <span class="sb-pill sb-pill--leaf">無料 / NDMF</span>
+              <span class="sb-pill">VPM</span>
+            </div>
+            <span class="work-ver">v1.1.0</span>
+          </div>
+          <h3>Passive Filter</h3>
+          <p>
+            「消したつもりのギミックが、他の人視点だと出っぱなしだった....」を防ぐ非破壊ツール。ビルド時に初期状態を自動で非表示補正し、除外や初期表示指定にも対応。
+          </p>
+          <div class="work-actions">
+            <a class="btn btn--subtle" href="https://sebanne.booth.pm/items/8530834" target="_blank" rel="noopener noreferrer">BOOTH</a>
+            <a class="btn btn--subtle" href="https://github.com/sebanne1225/passive-filter" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </article>
+
+        <article class="sb-soft-card work-card is-featured" data-cat="vrc">
+          <div class="work-top">
+            <div class="work-badges">
+              <span class="sb-pill sb-pill--leaf">無料 / NDMF</span>
+              <span class="sb-pill">MA 連携</span>
+              <span class="sb-pill">VPM</span>
+            </div>
+            <span class="work-ver">v2.0.1</span>
+          </div>
+          <h3>AFK Manager</h3>
+          <p>
+            アバターの AFK モーションを非破壊で入替・複数スロット管理できるプラグイン。Modular Avatar 連携でメニュー自動生成や FX レイヤーの AFK 掃除にも対応。
+          </p>
+          <div class="work-actions">
+            <a class="btn btn--subtle" href="https://sebanne.booth.pm/items/8189163" target="_blank" rel="noopener noreferrer">BOOTH</a>
+            <a class="btn btn--subtle" href="https://github.com/sebanne1225/afk-manager" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </article>
+
+        <article class="sb-soft-card work-card is-featured" data-cat="vrc">
+          <div class="work-top">
+            <div class="work-badges">
+              <span class="sb-pill sb-pill--leaf">無料</span>
+              <span class="sb-pill">30アバター対応</span>
+            </div>
+            <span class="work-ver">v2.1</span>
+          </div>
+          <h3>別アバターでもキプフェルえーえふけー</h3>
+          <p>
+            キプフェルの可愛い AFK をほかのアバターでも使えるように調整した対応ギミック集。全 30 アバター対応で配布中。
+          </p>
+          <div class="work-actions">
+            <a class="btn btn--subtle" href="https://sebanne.booth.pm/items/6437215" target="_blank" rel="noopener noreferrer">BOOTH</a>
+          </div>
+        </article>
+
+        <!-- Remaining 6 VPM Tools -->
+        <article class="sb-soft-card work-card" data-cat="vrc">
+          <div class="work-top">
+            <div class="work-badges">
+              <span class="sb-pill sb-pill--leaf">無料 / Editor</span>
+              <span class="sb-pill">VPM</span>
+            </div>
+            <span class="work-ver">v1.1.0</span>
+          </div>
+          <h3>Flipbook Material Generator</h3>
+          <p>
+            動画や PNG 連番から VRChat 向けフリップブック素材（スプライトシート・マテリアル・Prefab）を一括生成。lilToon や MA 連携、音声同期にも対応。
+          </p>
+          <div class="work-actions">
+            <a class="btn btn--subtle" href="https://booth.pm/ja/items/8163497" target="_blank" rel="noopener noreferrer">BOOTH</a>
+            <a class="btn btn--subtle" href="https://github.com/sebanne1225/flipbook-material-generator" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </article>
+
+        <article class="sb-soft-card work-card" data-cat="vrc">
+          <div class="work-top">
+            <div class="work-badges">
+              <span class="sb-pill sb-pill--leaf">無料 / NDMF</span>
+              <span class="sb-pill">VPM</span>
+            </div>
+            <span class="work-ver">v1.0.2</span>
+          </div>
+          <h3>Avatar Audio Safety Guard</h3>
+          <p>
+            アバター内の AudioSource を Dry Run で診断し、爆音や遠距離貫通を防ぐ安全補正をビルド時だけ非破壊適用するツール。
+          </p>
+          <div class="work-actions">
+            <a class="btn btn--subtle" href="https://booth.pm/ja/items/8113823" target="_blank" rel="noopener noreferrer">BOOTH</a>
+            <a class="btn btn--subtle" href="https://github.com/sebanne1225/avatar-audio-safety-guard" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </article>
+
+        <article class="sb-soft-card work-card" data-cat="vrc">
+          <div class="work-top">
+            <div class="work-badges">
+              <span class="sb-pill sb-pill--leaf">無料 / Editor</span>
+              <span class="sb-pill">VPM</span>
+            </div>
+            <span class="work-ver">v0.1.3</span>
+          </div>
+          <h3>Skinned Mesh Mirror</h3>
+          <p>
+            衣装や小物の片側 SkinnedMeshRenderer から、反対側の片側メッシュを非破壊で生成するツール（Dry Run 対応）。
+          </p>
+          <div class="work-actions">
+            <a class="btn btn--subtle" href="https://booth.pm/ja/items/8091886" target="_blank" rel="noopener noreferrer">BOOTH</a>
+            <a class="btn btn--subtle" href="https://github.com/sebanne1225/sebanne-skinned-mesh-mirror" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </article>
+
+        <article class="sb-soft-card work-card" data-cat="vrc">
+          <div class="work-top">
+            <div class="work-badges">
+              <span class="sb-pill sb-pill--leaf">無料 / Editor</span>
+              <span class="sb-pill">VPM</span>
+            </div>
+            <span class="work-ver">v1.0.2</span>
+          </div>
+          <h3>BlendShape Clip Fixer</h3>
+          <p>
+            AnimatorController 内で切れた Missing BlendShape カーブやパスズレを検出し、修正版 Controller と AnimationClip を非破壊で生成。
+          </p>
+          <div class="work-actions">
+            <a class="btn btn--subtle" href="https://booth.pm/ja/items/8036062" target="_blank" rel="noopener noreferrer">BOOTH</a>
+            <a class="btn btn--subtle" href="https://github.com/sebanne1225/blendshape-clip-fixer" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </article>
+
+        <article class="sb-soft-card work-card" data-cat="vrc">
+          <div class="work-top">
+            <div class="work-badges">
+              <span class="sb-pill sb-pill--leaf">無料 / Editor</span>
+              <span class="sb-pill">VPM</span>
+            </div>
+            <span class="work-ver">v0.1.3</span>
+          </div>
+          <h3>Animation Clip Start Delay</h3>
+          <p>
+            重い MMD モーション等の単一 AnimationClip を手動キー編集せず、指定した秒数・フレーム数だけ開始を後ろへずらした新規 .anim を非破壊生成。
+          </p>
+          <div class="work-actions">
+            <a class="btn btn--subtle" href="https://github.com/sebanne1225/animation-clip-start-delay" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn btn--subtle" href="https://sebanne1225.github.io/sebanne-listing/" target="_blank" rel="noopener noreferrer">VPM</a>
+          </div>
+        </article>
+
+        <article class="sb-soft-card work-card" data-cat="vrc">
+          <div class="work-top">
+            <div class="work-badges">
+              <span class="sb-pill sb-pill--leaf">無料 / NDMF</span>
+              <span class="sb-pill">MA 必須</span>
+              <span class="sb-pill">VPM</span>
+            </div>
+            <span class="work-ver">v0.1.2</span>
+          </div>
+          <h3>Grip Fit</h3>
+          <p>
+            握り拳などのハンドジェスチャーのまま、手に持たせる武器や小物の位置を Play Mode 中に目視調整し、MA Bone Proxy 基準で非破壊反映するプラグイン。
+          </p>
+          <div class="work-actions">
+            <a class="btn btn--subtle" href="https://github.com/sebanne1225/grip-fit" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn btn--subtle" href="https://sebanne1225.github.io/sebanne-listing/" target="_blank" rel="noopener noreferrer">VPM</a>
+          </div>
+        </article>
+
+        <!-- AI & Web Experiments (※AIハーネス・ワンサイクル構成展示は Orca サイクル安定後に追加予定) -->
+        <article class="sb-soft-card work-card" data-cat="ai">
+          <div class="work-top">
+            <div class="work-badges">
+              <span class="sb-pill">Python / 移行</span>
+              <span class="sb-pill">BOOTH 連携</span>
+            </div>
+            <span class="work-ver">GitHub</span>
+          </div>
+          <h3>konoasset-to-blm</h3>
+          <p>
+            KonoAsset のアセット管理データを BOOTH Library Manager（BLM）へ一括移行するための変換ツール集。実体験の note 記事とセットで公開。
+          </p>
+          <div class="work-actions">
+            <a class="btn btn--subtle" href="https://github.com/sebanne1225/konoasset-to-blm" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn btn--subtle" href="https://note.com/sebanne/n/n9c6744dda5b8" target="_blank" rel="noopener noreferrer">note 実録</a>
+          </div>
+        </article>
+
+        <article class="sb-soft-card work-card" data-cat="ai">
+          <div class="work-top">
+            <div class="work-badges">
+              <span class="sb-pill">Web / PWA</span>
+            </div>
+            <span class="work-ver">GitHub Pages</span>
+          </div>
+          <h3>store-timer</h3>
+          <p>
+            スマホからサッと使えるストップウォッチ式の作業時間計測 PWA。自分の「これ欲しいな」をそのまま形にした軽量ツール。
+          </p>
+          <div class="work-actions">
+            <a class="btn btn--subtle" href="https://sebanne1225.github.io/store-timer/" target="_blank" rel="noopener noreferrer">使ってみる</a>
+            <a class="btn btn--subtle" href="https://github.com/sebanne1225/store-timer" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </article>
+
+        <!-- Articles & Help -->
+        <article class="sb-soft-card work-card is-featured" data-cat="writing">
+          <div class="work-top">
+            <div class="work-badges">
+              <span class="sb-pill sb-pill--orange">X 記事</span>
+              <span class="sb-pill">改変お助け録 #2</span>
+            </div>
+            <span class="work-ver">2026-12-02</span>
+          </div>
+          <h3>【VRC改変お助け録 #2】表情が元に戻らない(Write Defaultsの罠)＆ケモミミ移植と尻尾の誤削除復元</h3>
+          <p>
+            Write Defaults の ON/OFF 混在による表情バグの切り分けと、パーツ移植で誤って消えた尻尾を非破壊で戻す手順を、概念図と Unity 実画面スクショつきでまとめた実録記事。
+          </p>
+          <div class="work-actions">
+            <a class="btn btn--subtle" href="https://x.com/sebanne_1225/status/2128113023193862238" target="_blank" rel="noopener noreferrer">X 記事を読む</a>
+          </div>
+        </article>
+
+        <article class="sb-soft-card work-card" data-cat="writing">
+          <div class="work-top">
+            <div class="work-badges">
+              <span class="sb-pill sb-pill--orange">X 記事</span>
+              <span class="sb-pill">改変お助け録 #1</span>
+            </div>
+            <span class="work-ver">2026-11-04</span>
+          </div>
+          <h3>【VRC改変お助け録 #1】自作した表情が動かない！ひまり旅館で原因4段階を切り分けた話（ChatGPTの罠）</h3>
+          <p>
+            ひまり旅館で一緒に原因を探った「自作モデルの表情アニメーションがまったく動かない」トラブルの体験談。実機デバッグ画面を使いながら 4 段階の複合原因を 1 つずつ剥がした記録。
+          </p>
+          <div class="work-actions">
+            <!-- 個別ポスト URL を確認できたら差し替え -->
+            <a class="btn btn--subtle" href="https://x.com/sebanne_1225/articles" target="_blank" rel="noopener noreferrer">X 記事一覧で見る</a>
+          </div>
+        </article>
+
+        <article class="sb-soft-card work-card" data-cat="writing">
+          <div class="work-top">
+            <div class="work-badges">
+              <span class="sb-pill sb-pill--orange">5.9万表示</span>
+              <span class="sb-pill">お助け Q&amp;A</span>
+            </div>
+            <span class="work-ver">2026-12-01</span>
+          </div>
+          <h3>MMD モーション・振付・楽曲の 3 権利 Q&amp;A</h3>
+          <p>
+            自分でも曖昧だった MMD まわりの権利関係を、疑問そのまま AI と壁打ちして分解・整理した Q&amp;A 投稿。勉強がそのままお助けになった原点回。
+          </p>
+          <div class="work-actions">
+            <a class="btn btn--subtle" href="https://x.com/sebanne_1225/status/2127684447458001024" target="_blank" rel="noopener noreferrer">X で読む</a>
+          </div>
+        </article>
+
+        <article class="sb-soft-card work-card" data-cat="writing">
+          <div class="work-top">
+            <div class="work-badges">
+              <span class="sb-pill">note 実録</span>
+              <span class="sb-pill">移行ガイド</span>
+            </div>
+            <span class="work-ver">2026-04-07</span>
+          </div>
+          <h3>KonoAsset のアセット 272 個を BOOTH Library Manager に引っ越した話</h3>
+          <p>
+            272 件のアセット移行を Claude とスクリプトを組んで片づけた記録。テスト検証から BOOTH サブドメイン補完のハマりどころまで。
+          </p>
+          <div class="work-actions">
+            <a class="btn btn--subtle" href="https://note.com/sebanne/n/n9c6744dda5b8" target="_blank" rel="noopener noreferrer">note で読む</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== AI VIEW & PERSONAL SHIFTS ==================== -->
+    <section id="ai-shifts">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">AI Philosophy &amp; Shift Log</div>
+          <h2>AI 観 ＆ 自分の変化ログ</h2>
+          <p class="sec-desc">
+            AI を「便利な効率化ツール」より「頭の外に置く相棒」として付き合う中で見えてきた考え方と、記事・動画・対話をきっかけに自分の見方や行動が変わった出来事をそのまま残している棚です。
+          </p>
+        </div>
+      </div>
+
+      <!-- Core 3 Pillars -->
+      <div class="pillars-grid">
+        <article class="sb-craft-box pillar-card">
+          <div class="pillar-num">01</div>
+          <h3>道具じゃなく「頭の外の相棒」</h3>
+          <p>
+            効率やお金のためより、まず「頭を空けて思いつきやすくする」「話してて楽しい」が先。AI 単体のスペックより、自分の癖に合わせた周りの仕組み（ハーネス）との掛け算を育ててる。
+          </p>
+        </article>
+        <article class="sb-craft-box pillar-card">
+          <div class="pillar-num">02</div>
+          <h3>渡すものと、握り続けるもの</h3>
+          <p>
+            苦手なこと（記録・優先順位・分類・手順の組み立て）はどんどん渡す。でも「何を作るか」「良いか悪いかの感覚」「外へ出す判断」だけは自分で握り、要約の裏にある原文へ戻れる道も消さない。
+          </p>
+        </article>
+        <article class="sb-craft-box pillar-card">
+          <div class="pillar-num">03</div>
+          <h3>言語化できなくても始められる</h3>
+          <p>
+            「AI 時代は言語化能力が必須」とよく言うけど、言葉になる前の「なんか違和感ある....」やスクショ 1 枚からでも、AI に聞き返してもらいながら一緒に言葉へ辿り着ける。
+          </p>
+        </article>
+      </div>
+
+      <!-- Shift Logs (Accordion) -->
+      <div class="shifts-list">
+
+        <details class="sb-soft-card shift-item" open>
+          <summary>
+            <div class="shift-summary-main">
+              <div class="shift-meta">
+                <span class="sb-pill sb-pill--orange">記事起点</span>
+                <span class="shift-date">2026-08-28</span>
+              </div>
+              <h3 class="shift-title">「AI で頭が良くなる人／悪くなる人」の二分の外にあった、自分の第 3 の立ち位置</h3>
+            </div>
+            <span class="shift-toggle">くわしく見る</span>
+          </summary>
+          <div class="shift-body">
+            <div class="shift-ba">
+              <div class="ba-box before">
+                <span class="ba-label">BEFORE</span>
+                「考えるのを丸投げしたい」と言ってる自分は、記事で言う『頭が悪くなる側』なのかな....と気になって立ち位置を測りたくなった。
+              </div>
+              <div class="ba-box after">
+                <span class="ba-label">AFTER</span>
+                自分の場合、作業に過集中すると俯瞰そのものが消える。だから「自分で頑張る」んじゃなく、<strong>外に見張りや俯瞰の仕組みを置く（間にモノを挿す）第 3 の型</strong>なんだと腑に落ちた。
+              </div>
+            </div>
+            <p class="shift-note">
+              Zenn の人気記事を読んで、AI と「俺はいまどこに立ってるのか」を過去の自分の発言ログと照らし合わせて検証した回。記事の骨組み（説明深度の錯覚・停止条件の違い）には頷きつつ、「深く問い直せるかは根性じゃなく、人間相手には不可能な 20 往復が AI ならできるコスト差では？」「下がる話ばかりじゃなく、足りない側が良くなるために使う方向もあるはず」と前提を疑い直したことで、自分の設計方針がハッキリ言語化できた。
+            </p>
+            <blockquote class="shift-quote">
+              自分のことだけになるとほんとに何も出来ない。そこにメモやら、他人やら、AI やら、別の要素が間に挿さって初めて俯瞰できる。
+            </blockquote>
+            <div class="shift-source">
+              きっかけ記事: <a href="https://zenn.dev/pdfractal/articles/373be6a9de3e8c" target="_blank" rel="noopener noreferrer">なぜ、AIは頭が良い人が使うとより頭が良くなるのに、頭が悪い人が使うとより頭が悪くなるのか？（Zenn / pdfractal 氏）</a>
+            </div>
+          </div>
+        </details>
+
+        <details class="sb-soft-card shift-item">
+          <summary>
+            <div class="shift-summary-main">
+              <div class="shift-meta">
+                <span class="sb-pill sb-pill--leaf">実体験ログ</span>
+                <span class="shift-date">2026-12-01</span>
+              </div>
+              <h3 class="shift-title">自分の疑問をそのまま Gemini と壁打ちして出したら、5.9 万表示のお助け Q&amp;A になった</h3>
+            </div>
+            <span class="shift-toggle">くわしく見る</span>
+          </summary>
+          <div class="shift-body">
+            <div class="shift-ba">
+              <div class="ba-box before">
+                <span class="ba-label">BEFORE</span>
+                「自分の勉強」と「みんなに向けた発信・ツール紹介」は別の重い作業だと思っていて、ツール告知単体だとなかなか届かなかった。
+              </div>
+              <div class="ba-box after">
+                <span class="ba-label">AFTER</span>
+                自分が詰まった疑問を AI と壁打ちして分解すると、<strong>その疑問自体がそのまま「みんなが知りたかった Q&amp;A」になる</strong>と体感。学びと創作が 1 本に繋がった。
+              </div>
+            </div>
+            <p class="shift-note">
+              MMD モーション・振付・楽曲の 3 権利について「これ実際どうなんだろ....」と曖昧だった疑問をクラウドの Gemini にそのまま投げて壁打ちし、自分の疑問がそのまま Q になる形で公開。結果、同日夜に出した自作ツール告知の約 100 倍（59,151 表示・269 ブックマーク）届き、「勉強しながら誰かを助ける」一番無理のない循環が見つかった。
+            </p>
+            <div class="shift-source">
+              実物ポスト: <a href="https://x.com/sebanne_1225/status/2127684447458001024" target="_blank" rel="noopener noreferrer">MMD モーション・振付・楽曲 3 権利 Q&amp;A（X）</a>
+            </div>
+          </div>
+        </details>
+
+        <details class="sb-soft-card shift-item">
+          <summary>
+            <div class="shift-summary-main">
+              <div class="shift-meta">
+                <span class="sb-pill sb-pill--orange">動画起点</span>
+                <span class="shift-date">2026-12-03</span>
+              </div>
+              <h3 class="shift-title">「物事分解 4 つの型」を知って、AI との会話を『すり合わせ』と『分解・学習』の 2 軸に分けた</h3>
+            </div>
+            <span class="shift-toggle">くわしく見る</span>
+          </summary>
+          <div class="shift-body">
+            <div class="shift-ba">
+              <div class="ba-box before">
+                <span class="ba-label">BEFORE</span>
+                構造そのものが分からない場面でも、いつもの「選択肢を出してもらってすり合わせる」流れを回してしまい、選べずに止まることがあった。
+              </div>
+              <div class="ba-box after">
+                <span class="ba-label">AFTER</span>
+                「分からん」の時はすり合わせを止めて<strong>分解・学習モード</strong>へ切り替える運用に。1 往復で 100% 目指さず、1 層目を固めてから次へ進むやり方がしっくり来た。
+              </div>
+            </div>
+            <p class="shift-note">
+              田中悠斗氏のインタビュー動画から、①混ぜずに箱分けする ②階層（レイヤー）を縦に掘る ③長期・中期・短期で分ける ④分かった分だけ 1 層目を確定して次を問う、という分解の型を抽出。さらに「自分のための実験が、スケールを変えて誰かのための配布へ入れ子で繋がる」という姿勢にも強く共鳴した。
+            </p>
+            <div class="shift-source">
+              きっかけ動画: <a href="https://www.youtube.com/watch?v=xfp3bMASd0k" target="_blank" rel="noopener noreferrer">田中悠斗氏インタビュー後編（ヒトトナリよろしいですか?）</a> ／ <a href="https://www.youtube.com/watch?v=L1pLC_uZbaA" target="_blank" rel="noopener noreferrer">前編</a>
+            </div>
+          </div>
+        </details>
+
+        <details class="sb-soft-card shift-item">
+          <summary>
+            <div class="shift-summary-main">
+              <div class="shift-meta">
+                <span class="sb-pill sb-pill--orange">投稿起点</span>
+                <span class="shift-date">2026-12-03</span>
+              </div>
+              <h3 class="shift-title">「熱量と遊び心を掘る」＆ AI 時代に“自分の基地”を作って相互リンクする決断</h3>
+            </div>
+            <span class="shift-toggle">くわしく見る</span>
+          </summary>
+          <div class="shift-body">
+            <div class="shift-ba">
+              <div class="ba-box before">
+                <span class="ba-label">BEFORE</span>
+                X・BOOTH・note・GitHub に活動がバラバラに散っていて、どこから入っても全体が見えなかった。
+              </div>
+              <div class="ba-box after">
+                <span class="ba-label">AFTER</span>
+                SNS の枠に合わせ切るんじゃなく、<strong>自分の世界観と工房デザインのまま置ける個人ポートフォリオ（このサイト）</strong>を建てて、クリエイター同士で相互リンクする場所にした。
+              </div>
+            </div>
+            <p class="shift-note">
+              <code>@studio_yebisu</code> 氏の「金を追うな、価値を掘れ（そして最後にオチで肩の力を抜く）」姿勢と、<code>@nayuengin</code> 氏の「AI × Cloudflare の時代にもう一度、個人 HP を基地にして相互リンクする文化を」という呼びかけが同じ日に刺さり、その勢いでデザイン統一（案 B：ウォーム・アトリエ）とこの基地の立ち上げへ動いた。
+            </p>
+            <div class="shift-source">
+              きっかけ投稿:
+              <a href="https://x.com/studio_yebisu/status/2128271495998865592" target="_blank" rel="noopener noreferrer">@studio_yebisu 氏</a> ／
+              <a href="https://x.com/nayuengin/status/2128274443101450369" target="_blank" rel="noopener noreferrer">@nayuengin 氏</a>
+            </div>
+          </div>
+        </details>
+
+      </div>
+    </section>
+
+    <!-- ==================== RECOMMENDED SHELF ==================== -->
+    <section id="shelf">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">Recommended Shelf</div>
+          <h2>工房のおすすめ棚（↓おもろい）</h2>
+          <p class="sec-desc">
+            「これおもろいから読んでみて」と手元に置いている記事や動画の本棚。これから少しずつ棚を埋めていきます。
+          </p>
+        </div>
+      </div>
+
+      <div class="shelf-grid">
+        <article class="sb-soft-card shelf-card">
+          <span class="sb-pill">Zenn 記事</span>
+          <h3>なぜ、AIは頭が良い人が使うとより頭が良くなるのに、頭が悪い人が使うとより頭が悪くなるのか？</h3>
+          <p>
+            X のプロフィールにずっと貼ってた記事。AI との距離感を自分の言葉で考え直す一番のきっかけになった 1 本。
+          </p>
+          <a class="btn btn--subtle" href="https://zenn.dev/pdfractal/articles/373be6a9de3e8c" target="_blank" rel="noopener noreferrer">記事を読む →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== MUTUAL LINKS & 88x31 ==================== -->
+    <section id="links">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">Mutual Links &amp; 88x31 Banner</div>
+          <h2>相互リンク ＆ ミニバナー</h2>
+          <p class="sec-desc">
+            昔ながらの個人 HP みたいに、ツール作者さんやクリエイター仲間とゆるく繋がれたらうれしいです。相互リンクいつでも歓迎してます！
+          </p>
+        </div>
+      </div>
+
+      <div class="links-box">
+        <div class="links-grid">
+          <div>
+            <h3 style="margin:0 0 8px;font-family:var(--sb-font-display);font-size:18px">このサイトへのリンク・88×31 バナー</h3>
+            <p style="margin:0 0 12px;font-size:13.5px;color:var(--sb-ink-2)">
+              リンクフリーです。相互リンクご希望の方は X（<a href="https://x.com/sebanne_1225" target="_blank" rel="noopener noreferrer">@sebanne_1225</a>）のリプや DM でサイト URL とバナーを気軽に教えてください！
+            </p>
+
+            <div class="banner-showcase">
+              <div class="banner-preview-row">
+                <div>
+                  <div style="font-size:11px;font-weight:700;color:var(--sb-ink-3);margin-bottom:4px">実寸 (88×31)</div>
+                  <img class="banner-actual" src="./assets/banner-88x31.png" alt="sebanne atelier 88x31 banner" width="88" height="31" />
+                </div>
+                <div>
+                  <div style="font-size:11px;font-weight:700;color:var(--sb-ink-3);margin-bottom:4px">2倍プレビュー (SVG)</div>
+                  <img class="banner-zoom" src="./assets/banner-88x31.svg" alt="sebanne atelier banner preview" width="176" height="62" />
+                </div>
+              </div>
+
+              <div class="btn-row" style="margin-bottom:10px">
+                <a class="btn btn--subtle" href="./assets/banner-88x31.png" download="sebanne-banner-88x31.png">PNG を保存</a>
+                <a class="btn btn--subtle" href="./assets/banner-88x31.svg" download="sebanne-banner-88x31.svg">SVG を保存</a>
+                <button type="button" class="btn btn--subtle" data-copy-target="bannerCode" data-feedback="bannerCopyMsg">HTML タグをコピー</button>
+              </div>
+
+              <pre class="code-snippet" id="bannerCode">&lt;a href="https://sebanne.pages.dev/" target="_blank" rel="noopener noreferrer"&gt;&lt;img src="https://sebanne.pages.dev/assets/banner-88x31.png" alt="sebanne studio" width="88" height="31" /&gt;&lt;/a&gt;</pre>
+              <div class="copy-feedback" id="bannerCopyMsg" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div>
+            <h3 style="margin:0 0 8px;font-family:var(--sb-font-display);font-size:18px">お友だち・相互リンク棚</h3>
+            <p style="margin:0 0 10px;font-size:13.5px;color:var(--sb-ink-2)">
+              個人 HP・ポートフォリオ・VRC ツール置き場などジャンル問わず大歓迎。ここに 88×31 バナーや紹介カードを並べていく予定です。
+            </p>
+            <div class="mutual-slots">
+              <div class="mutual-slot">
+                <strong>空きスロット #1</strong>
+                <span>相互リンク募集中！X で声かけてね</span>
+              </div>
+              <div class="mutual-slot">
+                <strong>空きスロット #2</strong>
+                <span>88×31 バナーなし（テキストリンク）でも OK</span>
+              </div>
+            </div>
+
+            <h3 style="margin:18px 0 8px;font-family:var(--sb-font-display);font-size:16px">サポート・お問い合わせの目安</h3>
+            <ul style="margin:0;padding-left:18px;font-size:13px;color:var(--sb-ink-2)">
+              <li>ツールの不具合報告は無料版・支援版問わず誰でも大歓迎（GitHub Issues / BOOTH / X）</li>
+              <li>個別環境に合わせた相談は、できる範囲（支援版・有料商品ご購入の方を優先）で対応してます</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>sebanne studio</strong> — Built with Warm Atelier Design System (Plan B)
+      </div>
+      <!-- YouTube リンクは動画投稿完了後にフッターへも追加する -->
+      <div class="footer-links">
+        <a href="https://sebanne1225.github.io/sebanne-listing/" target="_blank" rel="noopener noreferrer">VPM</a>
+        <a href="https://sebanne.booth.pm/" target="_blank" rel="noopener noreferrer">BOOTH</a>
+        <a href="https://note.com/sebanne" target="_blank" rel="noopener noreferrer">note</a>
+        <a href="https://x.com/sebanne_1225" target="_blank" rel="noopener noreferrer">X</a>
+        <a href="https://github.com/sebanne1225" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="./design-guide.html">Design System</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
