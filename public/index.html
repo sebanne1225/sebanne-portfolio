@@ -32,6 +32,7 @@
         <a href="#works" data-nav-section="works">Works</a>
         <a href="#ai-view" data-nav-section="ai-view">AI観</a>
         <a href="#ai-shifts" data-nav-section="ai-shifts">変化ログ</a>
+        <a href="#ai-timeline" data-nav-section="ai-timeline">AI生年表</a>
         <a href="#shelf" data-nav-section="shelf">おすすめ棚</a>
         <a href="#links" data-nav-section="links">相互リンク</a>
         <a href="./design-guide.html">Design</a>
@@ -81,6 +82,10 @@
               <li>
                 <span class="k">AI 観 ＆ 変化ログ</span>
                 <span class="v">12 views / 13 logs</span>
+              </li>
+              <li>
+                <span class="k">AI生タイムライン</span>
+                <span class="v">10 eras / 25 logs</span>
               </li>
               <li>
                 <span class="k">おすすめ棚</span>
@@ -532,7 +537,48 @@
       <noscript>
         <p class="empty-state">変化ログの一覧表示には JavaScript が必要です（正本データ: <code>./data/shifts.json</code>）。</p>
       </noscript>
-      <!-- SEB-38: AI生タイムラインをここへ追加予定 -->
+    </section>
+
+    <!-- ==================== AI LIFE TIMELINE (SEB-38) ==================== -->
+    <section id="ai-timeline">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">AI Life Timeline</div>
+          <h2>AI生タイムライン（AI・ハーネス変遷年表）</h2>
+          <p class="sec-desc">
+            ChatGPT への人生相談から始まり、使ってきたモデル・器・ハーネス・考え方の移り変わりを 10 期・25 件でたどる年表です。気になる回をタップすると、当時使っていた AI や詳しい背景が開きます。
+          </p>
+        </div>
+      </div>
+
+      <div class="collection-toolbar" aria-label="AI生タイムラインの絞り込みと操作">
+        <div class="toolbar-row">
+          <div class="filter-bar" id="timelineEraFilters" role="tablist" aria-label="時代ジャンプ"></div>
+          <div class="toolbar-tools">
+            <label class="search-box">
+              <span class="sr-only">AI生タイムラインを検索</span>
+              <input type="search" id="timelineSearch" class="search-input" placeholder="モデル・器・出来事を検索（例: Opus, Orca, ChatGPT）" />
+            </label>
+            <span class="toolbar-count" id="timelineCount">読み込み中....</span>
+          </div>
+        </div>
+        <div class="toolbar-actions timeline-actions-row">
+          <div class="timeline-axis-group" id="timelineAxisFilters" aria-label="軸フィルタ"></div>
+          <div class="timeline-control-group">
+            <button type="button" class="sub-chip timeline-sort-btn" id="timelineSortBtn" aria-pressed="false">古い順（出会いから読む）へ切替 ↑</button>
+            <button type="button" class="sub-chip" id="timelineExpandAllBtn">すべて開く</button>
+            <button type="button" class="sub-chip" id="timelineCollapseAllBtn">すべて閉じる</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-rail" id="timelineList">
+        <div class="empty-state">AI生タイムラインを読み込み中....</div>
+      </div>
+      <div class="load-more-wrap" id="timelineMoreWrap"></div>
+      <noscript>
+        <p class="empty-state">AI生タイムラインの一覧表示には JavaScript が必要です（正本データ: <code>./data/timeline.json</code>）。</p>
+      </noscript>
     </section>
 
     <!-- ==================== RECOMMENDED SHELF ==================== -->

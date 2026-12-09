@@ -1,5 +1,7 @@
 (() => {
   const INITIAL_VISIBLE = 6;
+  const TIMELINE_INITIAL_VISIBLE = 8;
+  let openShiftById = null;
 
   function isSafeHttpUrl(url) {
     if (typeof url !== "string") return false;
@@ -153,14 +155,14 @@
   // =========================================================================
   // 4. Dynamic JSON-backed sections (AI Views / Shifts / Recommended Shelf)
   // =========================================================================
-  function renderLoadMore(container, total, visibleCount, expanded, onToggle, labelNoun) {
+  function renderLoadMore(container, total, visibleCount, expanded, onToggle, labelNoun, initialLimit = INITIAL_VISIBLE) {
     container.textContent = "";
-    if (total <= INITIAL_VISIBLE) return;
+    if (total <= initialLimit) return;
     const remaining = total - visibleCount;
     const btn = el("button", "btn btn--subtle load-more-btn");
     btn.type = "button";
     btn.textContent = expanded
-      ? `最初の ${INITIAL_VISIBLE} 件だけ表示に戻す ▲`
+      ? `最初の ${initialLimit} 件だけ表示に戻す ▲`
       : `もっと見る（残り ${remaining} 件の${labelNoun}） ▼`;
     btn.addEventListener("click", onToggle);
     container.appendChild(btn);
@@ -364,6 +366,7 @@
 
       visible.forEach((item, idx) => {
         const details = el("details", "sb-soft-card shift-item");
+        if (item.id) details.dataset.shiftId = item.id;
         if (state.forceOpen === true || (state.forceOpen === null && idx === 0)) {
           details.open = true;
         }
@@ -474,7 +477,284 @@
       });
     }
 
+    openShiftById = (shiftId) => {
+      if (!shiftId) return;
+      state.trigger = "all";
+      state.query = "";
+      state.expanded = true;
+      if (searchInput) searchInput.value = "";
+      renderFilterButtons();
+      renderList();
+      const target = listHost.querySelector(`details[data-shift-id="${CSS.escape(shiftId)}"]`);
+      if (target) {
+        target.open = true;
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    };
+
     renderFilterButtons();
+    renderList();
+  }
+
+  // --- 4D. AI Life Timeline (SEB-38) ---
+  function initTimeline(items) {
+    const eraHost = document.getElementById("timelineEraFilters");
+    const axisHost = document.getElementById("timelineAxisFilters");
+    const searchInput = document.getElementById("timelineSearch");
+    const sortBtn = document.getElementById("timelineSortBtn");
+    const expandAllBtn = document.getElementById("timelineExpandAllBtn");
+    const collapseAllBtn = document.getElementById("timelineCollapseAllBtn");
+    const countEl = document.getElementById("timelineCount");
+    const listHost = document.getElementById("timelineList");
+    const moreWrap = document.getElementById("timelineMoreWrap");
+    if (!eraHost || !listHost) return;
+
+    const state = {
+      era: "all",
+      axis: "all",
+      query: "",
+      sort: "desc",
+      expanded: false,
+      forceOpen: false,
+    };
+
+    const eraOrder = [];
+    const eraLabels = new Map();
+    items.forEach((item) => {
+      if (item.eraGroup && !eraLabels.has(item.eraGroup)) {
+        eraOrder.push(item.eraGroup);
+        eraLabels.set(item.eraGroup, item.eraGroupLabel || item.eraGroup);
+      }
+    });
+    const eraTabs = ["all", ...eraOrder];
+    const axisOrder = ["all", "モデル・AI", "ハーネス・器", "思想・転機"];
+
+    function axisStyle(axis) {
+      if (axis === "モデル・AI") return { dot: "timeline-dot--model", pill: "sb-pill sb-pill--orange" };
+      if (axis === "ハーネス・器") return { dot: "timeline-dot--harness", pill: "sb-pill sb-pill--leaf" };
+      return { dot: "timeline-dot--mind", pill: "sb-pill" };
+    }
+
+    function renderEraButtons() {
+      eraHost.textContent = "";
+      eraTabs.forEach((eraKey) => {
+        const count = eraKey === "all" ? items.length : items.filter((x) => x.eraGroup === eraKey).length;
+        const btn = el("button", "filter-btn" + (state.era === eraKey ? " is-active" : ""));
+        btn.type = "button";
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", state.era === eraKey ? "true" : "false");
+        const label = eraKey === "all" ? "ぜんぶ" : eraLabels.get(eraKey);
+        btn.textContent = `${label} (${count})`;
+        btn.addEventListener("click", () => {
+          state.era = eraKey;
+          renderEraButtons();
+          renderList();
+        });
+        eraHost.appendChild(btn);
+      });
+    }
+
+    function renderAxisButtons() {
+      if (!axisHost) return;
+      axisHost.textContent = "";
+      axisOrder.forEach((ax) => {
+        const count = ax === "all" ? items.length : items.filter((x) => x.axis === ax).length;
+        const btn = el("button", "sub-chip" + (state.axis === ax ? " is-active" : ""));
+        btn.type = "button";
+        btn.textContent = ax === "all" ? "軸: すべて" : `${ax} (${count})`;
+        btn.addEventListener("click", () => {
+          state.axis = ax;
+          renderAxisButtons();
+          renderList();
+        });
+        axisHost.appendChild(btn);
+      });
+    }
+
+    function renderList() {
+      const q = normalizeQuery(state.query);
+      let filtered = items.filter((item) => {
+        if (state.era !== "all" && item.eraGroup !== state.era) return false;
+        if (state.axis !== "all" && item.axis !== state.axis) return false;
+        if (!q) return true;
+        const hay = [
+          item.date,
+          item.period,
+          item.periodTitle,
+          item.eraGroupLabel,
+          item.axis,
+          item.title,
+          item.summary,
+          item.detail,
+          item.quote,
+          ...(item.tools || []),
+        ]
+          .filter(Boolean)
+          .join(" ")
+          .toLowerCase();
+        return hay.includes(q);
+      });
+
+      filtered = filtered.slice().sort((a, b) => {
+        const cmp = (a.sortKey || a.date || "").localeCompare(b.sortKey || b.date || "");
+        return state.sort === "desc" ? -cmp : cmp;
+      });
+
+      const showAll = state.expanded || state.era !== "all" || state.axis !== "all" || Boolean(q);
+      const visible = showAll ? filtered : filtered.slice(0, TIMELINE_INITIAL_VISIBLE);
+
+      if (countEl) {
+        countEl.textContent = `${filtered.length} / ${items.length} 件表示`;
+      }
+      if (sortBtn) {
+        const isAsc = state.sort === "asc";
+        sortBtn.classList.toggle("is-asc", isAsc);
+        sortBtn.setAttribute("aria-pressed", isAsc ? "true" : "false");
+        sortBtn.textContent = isAsc
+          ? "表示中: 古い順（出会いから）↑ ／ 新しい順へ ↓"
+          : "古い順（出会いから読む）へ切替 ↑";
+      }
+
+      listHost.textContent = "";
+      if (visible.length === 0) {
+        listHost.appendChild(
+          el("div", "empty-state", "条件に合う年表項目が見つかりませんでした。時代や検索ワードを変えてみてね。")
+        );
+        moreWrap.textContent = "";
+        return;
+      }
+
+      visible.forEach((item) => {
+        const style = axisStyle(item.axis);
+        const entry = el("div", "timeline-entry");
+        entry.appendChild(el("span", `timeline-dot ${style.dot}`));
+
+        const details = el("details", "sb-soft-card timeline-card");
+        if (state.forceOpen) details.open = true;
+
+        const summary = el("summary");
+
+        const meta = el("div", "timeline-meta");
+        meta.appendChild(el("span", "timeline-date", item.date));
+        meta.appendChild(el("span", style.pill, item.axis));
+        if (item.period) {
+          const pText = item.periodTitle ? `${item.period}｜${item.periodTitle}` : item.period;
+          meta.appendChild(el("span", "timeline-period", pText));
+        }
+        summary.appendChild(meta);
+
+        summary.appendChild(el("h3", "timeline-title", item.title));
+        summary.appendChild(el("p", "timeline-summary", item.summary));
+
+        const foot = el("div", "timeline-foot");
+        const preview = el("div", "timeline-tool-preview");
+        const tools = Array.isArray(item.tools) ? item.tools : [];
+        tools.slice(0, 3).forEach((t) => {
+          preview.appendChild(el("span", "timeline-tool-pill", t));
+        });
+        if (tools.length > 3) {
+          preview.appendChild(el("span", "timeline-tool-pill", `+${tools.length - 3}`));
+        }
+        foot.appendChild(preview);
+        foot.appendChild(el("span", "timeline-toggle", "くわしく"));
+        summary.appendChild(foot);
+
+        details.appendChild(summary);
+
+        const body = el("div", "timeline-body");
+
+        if (tools.length > 0) {
+          const toolsBox = el("div", "timeline-tools-box");
+          toolsBox.appendChild(el("span", "timeline-tools-label", "当時使っていた AI・モデル・器"));
+          const toolsList = el("div", "timeline-tools-list");
+          tools.forEach((t) => {
+            toolsList.appendChild(el("span", "sb-pill", t));
+          });
+          toolsBox.appendChild(toolsList);
+          body.appendChild(toolsBox);
+        }
+
+        if (item.detail) {
+          body.appendChild(el("p", "timeline-detail", item.detail));
+        }
+
+        if (item.quote) {
+          body.appendChild(el("blockquote", "shift-quote", `「${item.quote}」`));
+        }
+
+        const hasLinks = Array.isArray(item.links) && item.links.some((l) => isSafeHttpUrl(l.url));
+        if (item.shiftId || hasLinks) {
+          const actions = el("div", "timeline-body-actions");
+          if (item.shiftId) {
+            const jumpBtn = el("button", "btn btn--subtle", "関連する変化ログを開く ↑");
+            jumpBtn.type = "button";
+            jumpBtn.addEventListener("click", () => {
+              if (typeof openShiftById === "function") openShiftById(item.shiftId);
+            });
+            actions.appendChild(jumpBtn);
+          }
+          (item.links || []).forEach((lnk) => {
+            if (isSafeHttpUrl(lnk.url)) {
+              actions.appendChild(makeExternalLink(lnk.url, lnk.label || "関連リンク"));
+            }
+          });
+          body.appendChild(actions);
+        }
+
+        details.appendChild(body);
+        entry.appendChild(details);
+        listHost.appendChild(entry);
+      });
+
+      if (state.era === "all" && state.axis === "all" && !q) {
+        renderLoadMore(
+          moreWrap,
+          filtered.length,
+          visible.length,
+          state.expanded,
+          () => {
+            state.expanded = !state.expanded;
+            renderList();
+          },
+          "年表",
+          TIMELINE_INITIAL_VISIBLE
+        );
+      } else {
+        moreWrap.textContent = "";
+      }
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener("input", () => {
+        state.query = searchInput.value;
+        renderList();
+      });
+    }
+    if (sortBtn) {
+      sortBtn.addEventListener("click", () => {
+        state.sort = state.sort === "desc" ? "asc" : "desc";
+        renderList();
+      });
+    }
+    if (expandAllBtn) {
+      expandAllBtn.addEventListener("click", () => {
+        state.forceOpen = true;
+        listHost.querySelectorAll("details.timeline-card").forEach((d) => {
+          d.open = true;
+        });
+      });
+    }
+    if (collapseAllBtn) {
+      collapseAllBtn.addEventListener("click", () => {
+        state.forceOpen = false;
+        listHost.querySelectorAll("details.timeline-card").forEach((d) => {
+          d.open = false;
+        });
+      });
+    }
+
+    renderEraButtons();
+    renderAxisButtons();
     renderList();
   }
 
@@ -633,6 +913,7 @@
     const targets = [
       { path: "./data/ai-views.json", init: initAiViews, fallbackId: "aiViewsGrid" },
       { path: "./data/shifts.json", init: initShifts, fallbackId: "shiftsList" },
+      { path: "./data/timeline.json", init: initTimeline, fallbackId: "timelineList" },
       { path: "./data/shelf.json", init: initShelf, fallbackId: "shelfGrid" },
     ];
     await Promise.all(
