@@ -30,6 +30,7 @@
       </a>
       <nav class="site-nav" aria-label="サイト内ナビゲーション">
         <a href="#works" data-nav-section="works">Works</a>
+        <a href="#ai-harness" data-nav-section="ai-harness">ハーネス図解</a>
         <a href="#ai-view" data-nav-section="ai-view">AI観</a>
         <a href="#ai-shifts" data-nav-section="ai-shifts">変化ログ</a>
         <a href="#ai-timeline" data-nav-section="ai-timeline">AI生年表</a>
@@ -80,6 +81,10 @@
                 <span class="v">9 packages</span>
               </li>
               <li>
+                <span class="k">公開 Agent Skill</span>
+                <span class="v">sunyomi v0.1.0</span>
+              </li>
+              <li>
                 <span class="k">AI 観 ＆ 変化ログ</span>
                 <span class="v">12 views / 13 logs</span>
               </li>
@@ -117,15 +122,15 @@
           <div class="sec-eyebrow">Works Gallery</div>
           <h2>作ったもの展示室</h2>
           <p class="sec-desc">
-            VRChat アバター改変の面倒を減らす非破壊ツール（VPM 全 9 本＋対応ギミック）と、AI・Web の実験ツール、実録記事を並べています。
+            VRChat アバター改変の面倒を減らす非破壊ツール（VPM 全 9 本＋対応ギミック）と、公開 Agent Skill「sunyomi」・AI ハーネス構成・Web 実験、実録記事を並べています。
           </p>
         </div>
       </div>
 
       <div class="filter-bar" role="tablist" aria-label="作品カテゴリ切替">
-        <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">ぜんぶ (17)</button>
+        <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">ぜんぶ (19)</button>
         <button type="button" class="filter-btn" data-filter="vrc" role="tab" aria-selected="false">VRChat ツール・ギミック (10)</button>
-        <button type="button" class="filter-btn" data-filter="ai" role="tab" aria-selected="false">AI・Web 実験 (2)</button>
+        <button type="button" class="filter-btn" data-filter="ai" role="tab" aria-selected="false">AI・ハーネス・Web (4)</button>
         <button type="button" class="filter-btn" data-filter="writing" role="tab" aria-selected="false">記事・お助け (5)</button>
       </div>
 
@@ -315,7 +320,55 @@
           </div>
         </article>
 
-        <!-- AI & Web Experiments (※AIハーネス・ワンサイクル構成展示は Orca サイクル安定後に追加予定) -->
+        <!-- AI, Agent Skills & Harness Experiments -->
+        <article class="sb-soft-card work-card is-featured" data-cat="ai">
+          <div class="work-top">
+            <div class="work-badges">
+              <span class="sb-pill sb-pill--orange">NEW</span>
+              <span class="sb-pill sb-pill--leaf">無料 / Agent Skill</span>
+              <span class="sb-pill">MIT</span>
+              <span class="sb-pill">Claude Code対応</span>
+            </div>
+            <span class="work-ver">v0.1.0</span>
+          </div>
+          <h3>sunyomi（すんよみ）</h3>
+          <p>
+            AI の説明・設計提案・複数質問の返答を、視線を上下に往復させず「上から下へ一本道（上から地続き）」で読める構成に整える汎用 Agent Skill。Markdown 指示文のみの非破壊・無通信設計で、日英どちらの会話でも動作します。
+          </p>
+          <div class="work-install-strip">
+            <div class="work-install-label">skills CLI で 1 行導入</div>
+            <div class="vpm-copy-row">
+              <code class="vpm-url" id="sunyomiInstallCmd">npx skills add sebanne1225/sunyomi</code>
+              <button type="button" class="btn btn--subtle" data-copy-target="sunyomiInstallCmd" data-feedback="sunyomiCopyMsg">コピー</button>
+            </div>
+            <div class="copy-feedback" id="sunyomiCopyMsg" aria-live="polite"></div>
+          </div>
+          <div class="work-actions">
+            <a class="btn btn--subtle" href="https://github.com/sebanne1225/sunyomi" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn btn--subtle" href="https://github.com/sebanne1225/sunyomi/blob/main/README.ja.md" target="_blank" rel="noopener noreferrer">日本語 README</a>
+            <button type="button" class="btn btn--subtle" data-open-shift="shift-2026-10-20-top-down-flow">誕生のきっかけログ ↓</button>
+          </div>
+        </article>
+
+        <article class="sb-soft-card work-card is-featured" data-cat="ai">
+          <div class="work-top">
+            <div class="work-badges">
+              <span class="sb-pill sb-pill--orange">図解つき</span>
+              <span class="sb-pill sb-pill--leaf">6 ステップ循環</span>
+              <span class="sb-pill">Orca × Linear × KB</span>
+            </div>
+            <span class="work-ver">Active</span>
+          </div>
+          <h3>AI ハーネス・ワンサイクル構成（スキル組み合わせ）</h3>
+          <p>
+            思いつきの分解から設計詰め（/grill）・赤ペン＆盲検（/akapen・/blind）・隔離ワークツリーでの並列実装・実測検証・closeout までを回す、せばんぬ流の AI 制作フロー全体図。実例つきの図解を下の展示セクションで公開しています。
+          </p>
+          <div class="work-actions">
+            <a class="btn btn--primary btn--compact" href="#ai-harness">ワンサイクル図解を見る ↓</a>
+            <a class="btn btn--subtle" href="#ai-timeline">変遷年表を見る</a>
+          </div>
+        </article>
+
         <article class="sb-soft-card work-card" data-cat="ai">
           <div class="work-top">
             <div class="work-badges">
@@ -438,6 +491,26 @@
           </div>
         </article>
       </div>
+    </section>
+
+    <!-- ==================== AI HARNESS ONE-CYCLE (SEB-41) ==================== -->
+    <section id="ai-harness">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">AI Harness One-Cycle</div>
+          <h2>AI ハーネス・ワンサイクル構成（スキル組み合わせ）</h2>
+          <p class="sec-desc">
+            「AI とどうやってツールや記事を作っているの？」を文字だけでなく流れで見せる工房の作業図解。3 層の土台、6 ステップの循環、実際に 1 本を公開するまでの追体験を上から順に並べています。
+          </p>
+        </div>
+      </div>
+
+      <div id="harnessShowcase" class="harness-showcase">
+        <div class="empty-state">AI ハーネス・ワンサイクル図解を読み込み中....</div>
+      </div>
+      <noscript>
+        <p class="empty-state">AI ハーネス図解の表示には JavaScript が必要です（正本データ: <code>./data/harness-cycle.json</code>）。</p>
+      </noscript>
     </section>
 
     <!-- ==================== AI VIEW (CORE + NOTES) ==================== -->

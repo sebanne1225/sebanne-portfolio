@@ -1540,3 +1540,645 @@ section:first-child {
     margin-left: 0;
   }
 }
+
+/* ---------- SEB-41 / SEB-42 Work Install Strip & AI Harness One-Cycle ---------- */
+.btn--compact {
+  padding: 6px 14px;
+  font-size: 12.5px;
+  box-shadow: 2px 2px 0 var(--sb-ink);
+}
+
+.btn--compact:hover {
+  box-shadow: 3px 3px 0 var(--sb-ink);
+}
+
+.work-install-strip {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--sb-tint-orange);
+  border: 1.5px solid var(--sb-orange-soft);
+}
+
+.work-install-label {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--sb-brown-deep);
+  margin-bottom: 5px;
+}
+
+.work-install-strip .copy-feedback {
+  margin-top: 3px;
+  min-height: 0;
+}
+
+.harness-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.harness-panel {
+  padding: 22px 24px;
+  min-width: 0;
+}
+
+.harness-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.harness-panel-title {
+  margin: 0;
+  font-family: var(--sb-font-display);
+  font-size: clamp(17.5px, 2.2vw, 20px);
+  font-weight: 900;
+  color: var(--sb-ink);
+  line-height: 1.35;
+}
+
+.harness-lead,
+.harness-subdesc {
+  margin: 0 0 16px;
+  font-size: 13.8px;
+  color: var(--sb-ink-2);
+  line-height: 1.7;
+}
+
+/* 3-Layer Foundation */
+.harness-foundation-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.harness-layer-card {
+  padding: 14px 16px;
+  border-radius: var(--sb-radius-md);
+  background: var(--sb-cream);
+  border: 1.5px solid var(--sb-border-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.harness-layer-card--orange {
+  background: var(--sb-tint-orange);
+  border-color: var(--sb-orange-soft);
+}
+
+.harness-layer-card--leaf {
+  background: var(--sb-tint-leaf);
+  border-color: #BCD0A3;
+}
+
+.harness-layer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.harness-layer-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--sb-paper);
+  border: 1.5px solid var(--sb-ink);
+  color: var(--sb-ink);
+  box-shadow: 2px 2px 0 var(--sb-ink);
+  flex-shrink: 0;
+}
+
+.harness-layer-name {
+  margin: 2px 0 0;
+  font-family: var(--sb-font-display);
+  font-size: 15.5px;
+  font-weight: 900;
+  color: var(--sb-ink);
+}
+
+.harness-layer-desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--sb-ink-2);
+  line-height: 1.65;
+}
+
+/* Visual 6-Step Overview Map */
+.harness-flow-map {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.harness-flow-node {
+  text-align: left;
+  padding: 13px 15px;
+  border-radius: var(--sb-radius-md);
+  border: 2px solid var(--sb-border-medium);
+  background: var(--sb-cream);
+  color: var(--sb-ink);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  width: 100%;
+  font-family: var(--sb-font-body);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+}
+
+.harness-flow-node--orange {
+  background: var(--sb-tint-orange);
+  border-color: var(--sb-orange);
+}
+
+.harness-flow-node--leaf {
+  background: var(--sb-tint-leaf);
+  border-color: var(--sb-leaf);
+}
+
+.harness-flow-node:hover,
+.harness-flow-node.is-selected {
+  border-color: var(--sb-ink);
+  transform: translate(-2px, -2px);
+  box-shadow: 3px 3px 0 var(--sb-ink);
+}
+
+.harness-flow-node-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.harness-step-num {
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: var(--sb-radius-pill);
+  background: var(--sb-ink);
+  color: var(--sb-cream);
+  font-family: var(--sb-font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.harness-flow-arrow {
+  font-family: var(--sb-font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--sb-brown);
+}
+
+.harness-flow-label {
+  font-family: var(--sb-font-display);
+  font-size: 15.5px;
+  font-weight: 900;
+  color: var(--sb-ink);
+}
+
+.harness-flow-skills {
+  font-family: var(--sb-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--sb-brown-deep);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.harness-loop-bar {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--sb-cream);
+  border: 1.5px dashed var(--sb-border-medium);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sb-brown-deep);
+}
+
+.harness-loop-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--sb-paper);
+  border: 1.5px solid var(--sb-ink);
+  color: var(--sb-orange);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Concrete 6-Step Detail Cards (Top-Down Stream) */
+.harness-steps-grid {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-left: 24px;
+}
+
+.harness-steps-grid::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 24px;
+  bottom: 24px;
+  width: 3px;
+  border-radius: 3px;
+  background: linear-gradient(
+    180deg,
+    var(--sb-orange) 0%,
+    var(--sb-leaf) 52%,
+    var(--sb-brown) 100%
+  );
+}
+
+.harness-step-card {
+  position: relative;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scroll-margin-top: 90px;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.harness-step-card::before {
+  content: "";
+  position: absolute;
+  left: -22px;
+  top: 24px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2.5px solid var(--sb-ink);
+  background: var(--sb-brown);
+  box-shadow: 0 0 0 3px var(--sb-cream);
+}
+
+.harness-step-card--orange::before {
+  background: var(--sb-orange);
+}
+
+.harness-step-card--leaf::before {
+  background: var(--sb-leaf);
+}
+
+.harness-step-card:hover {
+  border-color: var(--sb-ink);
+  box-shadow: var(--sb-shadow-sm);
+}
+
+.harness-step-card.is-pulse {
+  border: 2px solid var(--sb-ink);
+  box-shadow: var(--sb-shadow-md);
+  animation: harnessPulse 0.9s ease;
+}
+
+@keyframes harnessPulse {
+  0% {
+    background-color: var(--sb-tint-orange);
+  }
+  100% {
+    background-color: var(--sb-paper);
+  }
+}
+
+.harness-step-head {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.harness-step-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.harness-step-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: var(--sb-radius-pill);
+  background: var(--sb-ink);
+  color: var(--sb-cream);
+  font-family: var(--sb-font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.harness-step-phase {
+  font-family: var(--sb-font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--sb-ink-3);
+}
+
+.harness-step-title {
+  margin: 0;
+  font-family: var(--sb-font-display);
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--sb-ink);
+  line-height: 1.35;
+}
+
+.harness-scene {
+  padding: 9px 13px;
+  border-radius: 10px;
+  background: var(--sb-cream);
+  border-left: 3.5px solid var(--sb-orange);
+  font-size: 13.5px;
+  color: var(--sb-ink);
+  line-height: 1.6;
+}
+
+.harness-scene-label {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 8px;
+  border-radius: var(--sb-radius-pill);
+  background: var(--sb-tint-tag);
+  border: 1px solid var(--sb-tag-border);
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--sb-brown-deep);
+}
+
+.harness-io-flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.harness-io-box {
+  padding: 11px 13px;
+  border-radius: 12px;
+  border: 1.5px solid var(--sb-border-soft);
+  background: var(--sb-paper-pure);
+}
+
+.harness-io-box--human {
+  background: var(--sb-tint-orange);
+  border-color: var(--sb-orange-soft);
+}
+
+.harness-io-box--ai {
+  background: var(--sb-cream);
+  border-color: var(--sb-border-soft);
+}
+
+.harness-io-box--out {
+  background: var(--sb-tint-leaf);
+  border-color: #BCD0A3;
+}
+
+.harness-io-label {
+  display: block;
+  font-family: var(--sb-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--sb-brown-deep);
+  margin-bottom: 4px;
+}
+
+.harness-io-box--out .harness-io-label {
+  color: var(--sb-leaf-deep);
+}
+
+.harness-io-box p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--sb-ink);
+  line-height: 1.55;
+}
+
+.harness-skills-head {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--sb-brown);
+  padding-top: 4px;
+  border-top: 1px dashed var(--sb-line);
+}
+
+.harness-skill-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.harness-skill-item {
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: var(--sb-cream);
+  border: 1px solid var(--sb-line);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.harness-skill-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.harness-skill-tag {
+  font-family: var(--sb-font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: var(--sb-radius-pill);
+  background: var(--sb-paper-pure);
+  border: 1.5px solid var(--sb-ink);
+  color: var(--sb-ink);
+  text-decoration: none;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.harness-skill-tag--link {
+  background: var(--sb-orange);
+  color: var(--sb-on-accent);
+}
+
+.harness-skill-tag--link:hover {
+  background: var(--sb-orange-hover);
+  color: var(--sb-on-accent);
+}
+
+.harness-skill-role {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--sb-brown-deep);
+}
+
+.harness-skill-detail {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--sb-ink-2);
+  line-height: 1.6;
+}
+
+/* Concrete Walkthroughs */
+.harness-case-tabs {
+  margin-top: 6px;
+  margin-bottom: 14px;
+}
+
+.harness-case-title {
+  margin: 0 0 4px;
+  font-family: var(--sb-font-display);
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--sb-ink);
+}
+
+.harness-case-sub {
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sb-brown);
+}
+
+.harness-case-rail {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.harness-case-stage {
+  padding: 13px 15px;
+  border-radius: 12px;
+  background: var(--sb-cream);
+  border: 1.5px solid var(--sb-border-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.harness-case-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.harness-case-stage-title {
+  margin: 0;
+  font-family: var(--sb-font-display);
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--sb-ink);
+}
+
+.harness-case-stage-text {
+  margin: 0;
+  font-size: 13px;
+  color: var(--sb-ink-2);
+  line-height: 1.65;
+}
+
+/* Safety Boundary */
+.harness-boundary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.harness-boundary-card {
+  padding: 18px 20px;
+}
+
+.harness-boundary-card--ai {
+  background: var(--sb-tint-leaf);
+  border-color: #BCD0A3;
+}
+
+.harness-boundary-card--human {
+  background: var(--sb-tint-orange);
+}
+
+.harness-boundary-card h3 {
+  margin: 10px 0 8px;
+  font-family: var(--sb-font-display);
+  font-size: 16.5px;
+  font-weight: 900;
+  color: var(--sb-ink);
+}
+
+.harness-boundary-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13.5px;
+  color: var(--sb-ink-2);
+  line-height: 1.6;
+}
+
+@media (max-width: 820px) {
+  .harness-foundation-grid,
+  .harness-io-flow,
+  .harness-skill-list,
+  .harness-case-rail,
+  .harness-boundary-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .harness-flow-map {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .harness-panel {
+    padding: 18px 16px;
+  }
+  .harness-flow-map {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .harness-steps-grid {
+    padding-left: 18px;
+  }
+  .harness-steps-grid::before {
+    left: 6px;
+  }
+  .harness-step-card {
+    padding: 16px 15px;
+  }
+  .harness-step-card::before {
+    left: -17px;
+    width: 12px;
+    height: 12px;
+  }
+  .harness-step-title {
+    font-size: 16px;
+  }
+}

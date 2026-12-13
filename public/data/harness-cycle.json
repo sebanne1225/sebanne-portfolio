@@ -1,0 +1,307 @@
+{
+  "headline": "「1 人に話しかける感覚」のまま、裏の複数 AI と 1 周回す制作フロー",
+  "lead": "思いつきをそのまま投げるところから、設計のすり合わせ・赤ペンレビュー・隔離環境での実装・実測検証・公開と知識蓄積までを 6 段階で循環させています。特定の AI アプリに縛られないよう、手順とスキルはすべて手元のプレーンテキスト（Markdown）で管理しています。",
+  "foundation": [
+    {
+      "id": "layer-linear",
+      "badge": "進行の正本",
+      "name": "Linear",
+      "icon": "tasks",
+      "tone": "orange",
+      "summary": "「いま何が残っていて、次に何を触るか」を 1 箇所で追うタスク盤。思いつきや後回しを落とさず受け止める入口。"
+    },
+    {
+      "id": "layer-kb",
+      "badge": "知識・スキルの正本",
+      "name": "Obsidian ＋ Git（ローカル KB）",
+      "icon": "book",
+      "tone": "leaf",
+      "summary": "思想・過去の判断理由・共通スキル群（SKILL.md）を手元の Markdown で保管。どの AI に切り替えても同じ前提と手順を渡せる土台。"
+    },
+    {
+      "id": "layer-orca",
+      "badge": "並列作業の入れ物",
+      "name": "Orca ＋ 隔離ワークツリー",
+      "icon": "layers",
+      "tone": "brown",
+      "summary": "窓口の司令塔 1 人に相談しながら、裏では別ブランチ・隔離ワークツリーの複数 AI ワーカーが安全に調査や実装を並走させる作業盤。"
+    }
+  ],
+  "steps": [
+    {
+      "id": "step-01",
+      "num": "01",
+      "shortLabel": "入口・ほどく",
+      "phase": "Intake & Decompose",
+      "title": "思いつきやタスクをほぐして、今やる 1 手を決める",
+      "tone": "orange",
+      "triggerScene": "「やりたいことや課題が頭の中で渋滞している」「知らない分野を原典から掴みたい」",
+      "humanAction": "雑なメモややりたいことをそのまま投げる",
+      "aiAction": "優先候補を 3〜5 件へ絞り、動作と場面へ分解・一次情報を原文ごと集める",
+      "output": "次候補リスト ／ 動作×場面の分解表 ／ 原文ソース集",
+      "skills": [
+        {
+          "name": "remaining-tasks",
+          "role": "次候補の絞り込み",
+          "detail": "Linear の未完了課題と直近の引き継ぎメモを照合し、いま着手する候補を 3〜5 件へ絞る（読み取り専用）。"
+        },
+        {
+          "name": "/spread・/spread-dive",
+          "role": "長文や要望の分解・俯瞰",
+          "detail": "頭の中の要望の束を「動作と場面」へ分けて全体像を並べ、必要なら 1 項目ずつ仮案で掘り下げる。"
+        },
+        {
+          "name": "/imozuru",
+          "role": "芋づる式の一次情報収集",
+          "detail": "未知の分野を界隈の用語・中心人物・元記事から芋づる式にたどり、要約前の原文ごと手元へ集める。"
+        }
+      ]
+    },
+    {
+      "id": "step-02",
+      "num": "02",
+      "shortLabel": "設計を詰める",
+      "phase": "Spec & Plan",
+      "title": "実装の前に、前提と計画を「上から一本道」で合意する",
+      "tone": "orange",
+      "triggerScene": "「いきなりコードを書かせる前に、認識のズレや抜け漏れを潰しておきたい」",
+      "humanAction": "推奨つきの選択肢を選び、気になる前提を書き足す",
+      "aiAction": "依存順に質問を組み、調査済みの事実と実装計画書（plan.md）を並べる",
+      "output": "推奨つき質問票 ／ 注釈済みの実装計画・語彙定義",
+      "skills": [
+        {
+          "name": "/grill",
+          "role": "依存順の問い詰め",
+          "detail": "前提が崩れない順番で、各問に推奨案と理由を添えた質問を 1 ラウンドにまとめて出す。"
+        },
+        {
+          "name": "annotated-plan-flow",
+          "role": "調査→計画→実装の 3 段階分離",
+          "detail": "先にリサーチと具体的な設計案を出し、人間が注釈を入れて方針を固めてから実装へ進む。"
+        },
+        {
+          "name": "domain-modeling",
+          "role": "語彙と設計判断の整理",
+          "detail": "プロジェクト内で使う言葉の定義と設計理由を揃えて、後からズレる事故を防ぐ。"
+        },
+        {
+          "name": "sunyomi",
+          "role": "上から地続きの構成",
+          "detail": "冒頭の結論に未説明の専門語を入れず、説明→比較→確認を上から一本道に並べて読む疲れを減らす（公開 OSS）。",
+          "url": "https://github.com/sebanne1225/sunyomi"
+        }
+      ]
+    },
+    {
+      "id": "step-03",
+      "num": "03",
+      "shortLabel": "赤ペン＆盲検",
+      "phase": "Akapen & Blind Audit",
+      "title": "言葉にしにくい違和感に○を付け、第三者 AI の目も通す",
+      "tone": "leaf",
+      "triggerScene": "「長い提案のここだけ引っかかるけど文章で説明しづらい」「同じ AI と話し込んで思い込みが怖い」",
+      "humanAction": "ブラウザ上で違和感の語句に赤ペンで○を付けて送信する",
+      "aiAction": "赤ペン HTML を生成し、会話文脈を持たない別 AI の盲検結果も実測で裏取りして統合する",
+      "output": "赤ペンレビュー回答 ／ 実測済みの盲検レポート",
+      "skills": [
+        {
+          "name": "/akapen",
+          "role": "視覚的な赤ペンレビュー",
+          "detail": "設計書や提案の語句にブラウザ上で赤ペンで○を付け、選択式回答とまとめてワンクリックで返せる自作レビュー画面。"
+        },
+        {
+          "name": "/blind（blind-audit）",
+          "role": "隔離 AI による盲検監査",
+          "detail": "これまでの会話履歴を一切渡さない別系統 AI（Codex 等）へ設計を渡し、思い込みや見落としを反証チェックさせる。"
+        },
+        {
+          "name": "/test",
+          "role": "見比べ用紙の生成",
+          "detail": "UI 案や文章トーンのバリエーションを横並びにした比較ページを作り、直感で良し悪しを選ぶ。"
+        }
+      ]
+    },
+    {
+      "id": "step-04",
+      "num": "04",
+      "shortLabel": "隔離並列実装",
+      "phase": "Isolated Build",
+      "title": "本番を汚さない隔離ブランチで、複数ワーカーが手を動かす",
+      "tone": "leaf",
+      "triggerScene": "「方針が決まった。本番ブランチを守りながら、複数の改修やツール制作を安全に進めたい」",
+      "humanAction": "方針に OK を出したら、完了報告が来るまで別の作業や休憩をする",
+      "aiAction": "隔離ワークツリー上で安全ガードを守りつつ実装し、ローカルブランチへコミットする",
+      "output": "隔離ブランチの実装差分 ／ ブラウザ・Unity 確認用プレビュー",
+      "skills": [
+        {
+          "name": "orchestration（Orca）",
+          "role": "隔離ワークツリー並列委任",
+          "detail": "司令塔から複数 AI ワーカー（Gemini 4 Neon / Hydrogen 等）へタスクを振り、本番 main を触らず並走させる。"
+        },
+        {
+          "name": "ponytail",
+          "role": "シンプル設計・簡潔実装",
+          "detail": "既存機能を優先し、要件や安全を削らずに過剰な複雑さを避けてコードを書く。"
+        },
+        {
+          "name": "unity-ops・unity-mcp-skill",
+          "role": "Unity Editor の実機操作",
+          "detail": "VRChat 向け非破壊ツール開発では MCP 経由で Unity Editor を操作し、Scene や Prefab を安全に扱う。"
+        }
+      ]
+    },
+    {
+      "id": "step-05",
+      "num": "05",
+      "shortLabel": "実測検証",
+      "phase": "Verify & Touch",
+      "title": "コードの整合だけでなく、初見の触り心地まで実測する",
+      "tone": "brown",
+      "triggerScene": "「エラーは出ていないけど、設計とズレていないか・初めて触る人が迷わないか確かめたい」",
+      "humanAction": "プレビュー画面や実機を触って「よし、これで行こう」と最終判断する",
+      "aiAction": "構文・疎通・差分・設計乖離を実測し、未確認の範囲も正直に添えて報告する",
+      "output": "実測ログ ／ 乖離・公開前チェック結果 ／ 初見 UX メモ",
+      "skills": [
+        {
+          "name": "ponytail-review",
+          "role": "実装差分の複雑さ見直し",
+          "detail": "変更差分に過剰な遠回りや危ない挙動が混じっていないか点検する。"
+        },
+        {
+          "name": "/drift-check",
+          "role": "設計と実装の乖離点検",
+          "detail": "計画書や README に書いた内容と実際のコードに食い違いがないか読み取り専用で確認する。"
+        },
+        {
+          "name": "/blind-touch",
+          "role": "初見目線の実機試用",
+          "detail": "文脈を持たない別 AI に実機画面を操作させ、作り手が見落としやすい迷いポイントを洗う。"
+        },
+        {
+          "name": "public-release-sync-check",
+          "role": "公開前整合チェック",
+          "detail": "バージョン番号・URL・メタデータ・文書の食い違いを公開前に機械診断する。"
+        }
+      ]
+    },
+    {
+      "id": "step-06",
+      "num": "06",
+      "shortLabel": "公開・還流",
+      "phase": "Release & Closeout",
+      "title": "外へ配り、判断と学びを次の 1 周目へ戻す",
+      "tone": "brown",
+      "triggerScene": "「やりっぱなしにせず、今回の学びや残件を次の制作が楽になる形で残したい」",
+      "humanAction": "GitHub 公開や配布の最終 GO を出す（外へ出る判断は常に人間が握る）",
+      "aiAction": "配布物の準備・セッション記録・Linear 更新案・記事下書きを整えて次の入口へ繋ぐ",
+      "output": "公開ツール・配布パッケージ ／ セッション記録 ／ 実録記事",
+      "skills": [
+        {
+          "name": "initial-release-prep / patch-release-prep",
+          "role": "公開・配布準備",
+          "detail": "GitHub Release・VPM リスト・BOOTH 配布 zip やサムネ準備まで漏れなく段取りを組む。"
+        },
+        {
+          "name": "/closeout（closeout-flow）",
+          "role": "振り返りと知識還流",
+          "detail": "今回の決定・軌道修正・残タスクをローカル KB と Linear へ整理し、次の 1 周目の精度を上げる。"
+        },
+        {
+          "name": "retrace-writing",
+          "role": "試行錯誤の実録記事化",
+          "detail": "ハマった経緯と判断が変わった瞬間を、追体験できる X 記事や note の実録へ構成する。"
+        }
+      ]
+    }
+  ],
+  "walkthroughs": [
+    {
+      "id": "case-sunyomi",
+      "tabLabel": "実例 1：sunyomi（Agent Skill）を公開するまで",
+      "title": "自分の「読み疲れる....」から汎用 OSS スキルが公開されるまでの 1 周",
+      "subtitle": "日常の違和感 → 赤ペンで発案 → 3 ラウンドの設計詰め → 清潔チェック → MIT 公開",
+      "stages": [
+        {
+          "stepRef": "STEP 01",
+          "heading": "日常の違和感からタネを拾う",
+          "skills": ["変化ログ", "Linear"],
+          "text": "2026-10-20 の対話検証で「視線が上下に飛ぶと気力が切れる」と気づき、自分用の『上から地続き』ルールを運用化。のちにポートフォリオ見直し中の赤ペンで「これみんなに配れるんじゃない？」と発案し Linear へ起票。"
+        },
+        {
+          "stepRef": "STEP 02–03",
+          "heading": "汎用化の境界を赤ペンで詰める",
+          "skills": ["/grill", "/akapen", "sunyomi"],
+          "text": "自分専用の内部用語を外し、4 本の柱と「使わない場面（API リファレンスや辞書など拾い読み資料）」の境界を 3 ラウンドの赤ペンで確認。スキル名も直感で伝わる `sunyomi（すんよみ）` に確定。"
+        },
+        {
+          "stepRef": "STEP 04–05",
+          "heading": "隔離環境で一式を作成＆検証",
+          "skills": ["Orca 隔離作業", "公開前点検"],
+          "text": "英語 SKILL.md・日英 README・Claude Code プラグイン定義・告知バナーを一式作成。プラグイン構造チェック全合格と、個人情報・内部パスの混入 0 件を実測確認。"
+        },
+        {
+          "stepRef": "STEP 06",
+          "heading": "本人 GO で GitHub Public 公開＆還流",
+          "skills": ["/closeout", "GitHub OSS"],
+          "text": "せばんぬの公開承認後に MIT ライセンスで GitHub 公開（npx skills add sebanne1225/sunyomi）。手元の知識ベースへ参照を残し、このポートフォリオの Works へも展示。"
+        }
+      ],
+      "cta": {
+        "label": "sunyomi の GitHub リポジトリを見る",
+        "url": "https://github.com/sebanne1225/sunyomi"
+      }
+    },
+    {
+      "id": "case-vrc-tool",
+      "tabLabel": "実例 2：VRChat 非破壊ツールを配布するまで",
+      "title": "「改変のこれ面倒だな....」が無料 NDMF ツールになるまでの 1 周",
+      "subtitle": "テンプレ立ち上げ → 注釈計画＆盲検 → Unity MCP 実装・実測 → VPM / BOOTH 配布",
+      "stages": [
+        {
+          "stepRef": "STEP 01–02",
+          "heading": "テンプレ立ち上げ＆計画書でズレを潰す",
+          "skills": ["new-tool-repo", "annotated-plan-flow"],
+          "text": "アバター改変で見つけた手間を共通テンプレートから新リポジトリ化。先に要件と画面構成を計画書へ並べ、注釈レビューで「非破壊のどこまでを自動にするか」を合意。"
+        },
+        {
+          "stepRef": "STEP 03",
+          "heading": "赤ペン＆隔離 AI 盲検で落とし穴を先読み",
+          "skills": ["/akapen", "/blind"],
+          "text": "NDMF のビルド順序や Modular Avatar との競合リスクを、赤ペンと文脈ゼロの第三者 AI（盲検）で事前点検。作り込み前の段階で仕様の穴を塞ぐ。"
+        },
+        {
+          "stepRef": "STEP 04–05",
+          "heading": "Unity MCP で実装＆実機 Dry Run 検証",
+          "skills": ["unity-ops", "unity-mcp-skill", "ponytail-review"],
+          "text": "AI が C# スクリプトとエディタ UI を実装し、Unity Editor 上での実機ビルド・Dry Run 診断を実測。差分レビューと初見視点の確認を通してから配布準備へ。"
+        },
+        {
+          "stepRef": "STEP 06",
+          "heading": "整合チェックを通して VPM・BOOTH 公開",
+          "skills": ["public-release-sync-check", "initial-release-prep", "/closeout"],
+          "text": "バージョン・URL・サムネ・同梱 HTML ガイドの食い違いを機械診断し、本人の最終 GO で GitHub Release・VPM リスト・BOOTH へ公開。得られた知見は次のツール開発へ還流。"
+        }
+      ],
+      "cta": {
+        "label": "VPM で全 9 ツールを見る",
+        "url": "https://sebanne1225.github.io/sebanne-listing/"
+      }
+    }
+  ],
+  "boundary": {
+    "aiTitle": "AI ハーネスへ任せること（裏方の自動・並列）",
+    "aiItems": [
+      "一次情報の直読・長文の分解・次候補の絞り込み",
+      "依存順の質問票や赤ペン HTML の自動組み立て",
+      "隔離ブランチ・ワークツリー上でのコード実装とテスト実行",
+      "バージョン・URL・設計乖離の機械チェックと引き継ぎ記録"
+    ],
+    "humanTitle": "せばんぬが必ず握ること（最終判断と停止線）",
+    "humanItems": [
+      "「何を作るか」「どこが楽しいか」という目的と優先の感覚",
+      "設計や見た目への「なんか変....」（赤ペンで○を付ける直感）",
+      "git push・PR マージ・GitHub / BOOTH 公開など外へ出る操作の最終 GO",
+      "本番環境や取り消せない変更に対する安全の停止線"
+    ]
+  }
+}

@@ -56,6 +56,18 @@
   });
 
   // =========================================================================
+  // 1B. Cross-section jump buttons ([data-open-shift])
+  // =========================================================================
+  document.querySelectorAll("[data-open-shift]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const shiftId = btn.dataset.openShift;
+      if (shiftId && typeof openShiftById === "function") {
+        openShiftById(shiftId);
+      }
+    });
+  });
+
+  // =========================================================================
   // 2. Copy buttons (VPM URL & 88x31 HTML snippet)
   // =========================================================================
   const copyBtns = Array.from(document.querySelectorAll("[data-copy-target]"));
@@ -903,6 +915,315 @@
     renderList();
   }
 
+  // --- 4E. AI Harness One-Cycle Showcase (SEB-41) ---
+  function makeSvgIcon(kind) {
+    const NS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("width", "20");
+    svg.setAttribute("height", "20");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "2.1");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true");
+
+    const addPath = (d) => {
+      const p = document.createElementNS(NS, "path");
+      p.setAttribute("d", d);
+      svg.appendChild(p);
+    };
+
+    if (kind === "tasks") {
+      addPath("M9 6h11");
+      addPath("M9 12h11");
+      addPath("M9 18h11");
+      addPath("M4 6l1.5 1.5L7.5 5");
+      addPath("M4 12l1.5 1.5L7.5 11");
+      addPath("M4 18h2");
+    } else if (kind === "book") {
+      addPath("M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5z");
+      addPath("M4 19.5A2.5 2.5 0 0 1 6.5 17H20");
+      addPath("M9 8h6");
+    } else if (kind === "layers") {
+      addPath("M12 3l9 4.5-9 4.5-9-4.5L12 3z");
+      addPath("M3 12l9 4.5 9-4.5");
+      addPath("M3 16.5L12 21l9-4.5");
+    } else if (kind === "arrow-right") {
+      addPath("M5 12h14");
+      addPath("M13 6l6 6-6 6");
+    } else if (kind === "loop") {
+      addPath("M20 7H8a5 5 0 0 0 0 10h2");
+      addPath("M17 4l3 3-3 3");
+      addPath("M14 17h4a3 3 0 0 0 0-6");
+    }
+    return svg;
+  }
+
+  function initHarnessCycle(data) {
+    const host = document.getElementById("harnessShowcase");
+    if (!host) return;
+    if (!data || typeof data !== "object" || !Array.isArray(data.steps)) {
+      host.textContent = "";
+      host.appendChild(el("div", "empty-state", "AI ハーネス図解データが見つかりませんでした。"));
+      return;
+    }
+
+    host.textContent = "";
+
+    // 1. Intro + 3-Layer Foundation
+    const foundationBox = el("div", "sb-craft-box harness-panel");
+    const fHead = el("div", "harness-panel-head");
+    fHead.appendChild(el("span", "sb-pill sb-pill--orange", "前提の 3 層土台"));
+    fHead.appendChild(el("h3", "harness-panel-title", data.headline || "AI ハーネス全体構成"));
+    foundationBox.appendChild(fHead);
+    if (data.lead) {
+      foundationBox.appendChild(el("p", "harness-lead", data.lead));
+    }
+
+    const fGrid = el("div", "harness-foundation-grid");
+    (data.foundation || []).forEach((layer) => {
+      const card = el("div", `harness-layer-card harness-layer-card--${layer.tone || "brown"}`);
+      const top = el("div", "harness-layer-top");
+      const iconWrap = el("span", "harness-layer-icon");
+      iconWrap.appendChild(makeSvgIcon(layer.icon || "layers"));
+      top.appendChild(iconWrap);
+      const pillCls =
+        layer.tone === "orange"
+          ? "sb-pill sb-pill--orange"
+          : layer.tone === "leaf"
+          ? "sb-pill sb-pill--leaf"
+          : "sb-pill";
+      top.appendChild(el("span", pillCls, layer.badge));
+      card.appendChild(top);
+      card.appendChild(el("h4", "harness-layer-name", layer.name));
+      card.appendChild(el("p", "harness-layer-desc", layer.summary));
+      fGrid.appendChild(card);
+    });
+    foundationBox.appendChild(fGrid);
+    host.appendChild(foundationBox);
+
+    // 2. Visual One-Cycle Overview Map (6 clickable nodes + return loop)
+    const mapBox = el("div", "sb-craft-box harness-panel");
+    const mHead = el("div", "harness-panel-head");
+    mHead.appendChild(el("span", "sb-pill sb-pill--leaf", "全体フロー図"));
+    mHead.appendChild(el("h3", "harness-panel-title", "ひと目で分かるワンサイクル 6 ステップ"));
+    mapBox.appendChild(mHead);
+    mapBox.appendChild(
+      el(
+        "p",
+        "harness-subdesc",
+        "気になるステップを押すと、すぐ下の詳細カードへジャンプします。そのまま上から順に読んでも 1 周の流れが繋がります。"
+      )
+    );
+
+    const flowGrid = el("div", "harness-flow-map");
+    const nodeButtons = [];
+    data.steps.forEach((step, idx) => {
+      const btn = el("button", `harness-flow-node harness-flow-node--${step.tone || "brown"}`);
+      btn.type = "button";
+      btn.dataset.targetStep = step.id;
+      const headRow = el("div", "harness-flow-node-top");
+      headRow.appendChild(el("span", "harness-step-num", step.num));
+      if (idx < data.steps.length - 1) {
+        headRow.appendChild(el("span", "harness-flow-arrow", "→"));
+      } else {
+        headRow.appendChild(el("span", "harness-flow-arrow", "↺"));
+      }
+      btn.appendChild(headRow);
+      btn.appendChild(el("strong", "harness-flow-label", step.shortLabel));
+      const skillNames = (step.skills || [])
+        .slice(0, 2)
+        .map((s) => s.name)
+        .join(" / ");
+      btn.appendChild(el("span", "harness-flow-skills", skillNames));
+
+      btn.addEventListener("click", () => {
+        nodeButtons.forEach((b) => b.classList.toggle("is-selected", b === btn));
+        const target = document.getElementById(`harness-${step.id}`);
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth", block: "center" });
+          target.classList.remove("is-pulse");
+          void target.offsetWidth;
+          target.classList.add("is-pulse");
+        }
+      });
+
+      nodeButtons.push(btn);
+      flowGrid.appendChild(btn);
+    });
+    mapBox.appendChild(flowGrid);
+
+    const loopBar = el("div", "harness-loop-bar");
+    const loopIcon = el("span", "harness-loop-icon");
+    loopIcon.appendChild(makeSvgIcon("loop"));
+    loopBar.appendChild(loopIcon);
+    loopBar.appendChild(
+      el(
+        "span",
+        null,
+        "STEP 06 の振り返り（closeout）と実測ログが手元 KB・Linear へ還流し、次の STEP 01 の判断材料になる循環ループです。"
+      )
+    );
+    mapBox.appendChild(loopBar);
+    host.appendChild(mapBox);
+
+    // 3. Concrete 6-Step Detail Cards (Top-Down Reading Order)
+    const stepsWrap = el("div", "harness-steps-grid");
+    data.steps.forEach((step) => {
+      const card = el("article", `sb-soft-card harness-step-card harness-step-card--${step.tone || "brown"}`);
+      card.id = `harness-${step.id}`;
+
+      const head = el("div", "harness-step-head");
+      const badgeGroup = el("div", "harness-step-badges");
+      badgeGroup.appendChild(el("span", "harness-step-badge", `STEP ${step.num}`));
+      badgeGroup.appendChild(el("span", "harness-step-phase", step.phase));
+      head.appendChild(badgeGroup);
+      head.appendChild(el("h3", "harness-step-title", step.title));
+      card.appendChild(head);
+
+      if (step.triggerScene) {
+        const scene = el("div", "harness-scene");
+        scene.appendChild(el("span", "harness-scene-label", "こんな場面"));
+        scene.appendChild(document.createTextNode(step.triggerScene));
+        card.appendChild(scene);
+      }
+
+      // 3-column Human -> AI -> Output mini-diagram
+      const ioFlow = el("div", "harness-io-flow");
+
+      const hBox = el("div", "harness-io-box harness-io-box--human");
+      hBox.appendChild(el("span", "harness-io-label", "せばんぬの操作"));
+      hBox.appendChild(el("p", null, step.humanAction));
+      ioFlow.appendChild(hBox);
+
+      const aBox = el("div", "harness-io-box harness-io-box--ai");
+      aBox.appendChild(el("span", "harness-io-label", "AI ハーネスの仕事"));
+      aBox.appendChild(el("p", null, step.aiAction));
+      ioFlow.appendChild(aBox);
+
+      const oBox = el("div", "harness-io-box harness-io-box--out");
+      oBox.appendChild(el("span", "harness-io-label", "出てくるもの"));
+      oBox.appendChild(el("p", null, step.output));
+      ioFlow.appendChild(oBox);
+
+      card.appendChild(ioFlow);
+
+      // Skills list
+      const skillsHead = el("div", "harness-skills-head", "この工程で組み合わせるスキル");
+      card.appendChild(skillsHead);
+
+      const skillList = el("ul", "harness-skill-list");
+      (step.skills || []).forEach((sk) => {
+        const li = el("li", "harness-skill-item");
+        const topRow = el("div", "harness-skill-top");
+        if (isSafeHttpUrl(sk.url)) {
+          const link = makeExternalLink(sk.url, sk.name, "harness-skill-tag harness-skill-tag--link");
+          topRow.appendChild(link);
+        } else {
+          topRow.appendChild(el("span", "harness-skill-tag", sk.name));
+        }
+        topRow.appendChild(el("span", "harness-skill-role", sk.role));
+        li.appendChild(topRow);
+        li.appendChild(el("p", "harness-skill-detail", sk.detail));
+        skillList.appendChild(li);
+      });
+      card.appendChild(skillList);
+
+      stepsWrap.appendChild(card);
+    });
+    host.appendChild(stepsWrap);
+
+    // 4. Concrete Walkthrough Switcher (Real Shipped Cases)
+    if (Array.isArray(data.walkthroughs) && data.walkthroughs.length > 0) {
+      const walkBox = el("div", "sb-craft-box harness-panel");
+      const wHead = el("div", "harness-panel-head");
+      wHead.appendChild(el("span", "sb-pill sb-pill--orange", "具体例で追体験"));
+      wHead.appendChild(el("h3", "harness-panel-title", "実際に 1 本作って公開するまでの流れ"));
+      walkBox.appendChild(wHead);
+
+      const tabBar = el("div", "filter-bar harness-case-tabs");
+      tabBar.setAttribute("role", "tablist");
+      tabBar.setAttribute("aria-label", "実例ケース切替");
+      const bodyHost = el("div", "harness-case-body");
+
+      let activeCaseId = data.walkthroughs[0].id;
+
+      function renderWalkthrough() {
+        tabBar.textContent = "";
+        data.walkthroughs.forEach((wc) => {
+          const active = wc.id === activeCaseId;
+          const btn = el("button", "filter-btn" + (active ? " is-active" : ""), wc.tabLabel);
+          btn.type = "button";
+          btn.setAttribute("role", "tab");
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+          btn.addEventListener("click", () => {
+            activeCaseId = wc.id;
+            renderWalkthrough();
+          });
+          tabBar.appendChild(btn);
+        });
+
+        const current = data.walkthroughs.find((wc) => wc.id === activeCaseId) || data.walkthroughs[0];
+        bodyHost.textContent = "";
+        bodyHost.appendChild(el("h4", "harness-case-title", current.title));
+        if (current.subtitle) {
+          bodyHost.appendChild(el("p", "harness-case-sub", current.subtitle));
+        }
+
+        const rail = el("ol", "harness-case-rail");
+        (current.stages || []).forEach((st) => {
+          const item = el("li", "harness-case-stage");
+          const meta = el("div", "harness-case-meta");
+          meta.appendChild(el("span", "harness-step-badge", st.stepRef));
+          (st.skills || []).forEach((sk) => {
+            meta.appendChild(el("span", "timeline-tool-pill", sk));
+          });
+          item.appendChild(meta);
+          item.appendChild(el("h5", "harness-case-stage-title", st.heading));
+          item.appendChild(el("p", "harness-case-stage-text", st.text));
+          rail.appendChild(item);
+        });
+        bodyHost.appendChild(rail);
+
+        if (current.cta && isSafeHttpUrl(current.cta.url)) {
+          const foot = el("div", "work-actions");
+          foot.appendChild(makeExternalLink(current.cta.url, current.cta.label, "btn btn--subtle"));
+          bodyHost.appendChild(foot);
+        }
+      }
+
+      renderWalkthrough();
+      walkBox.appendChild(tabBar);
+      walkBox.appendChild(bodyHost);
+      host.appendChild(walkBox);
+    }
+
+    // 5. Safety Boundary (AI vs Human)
+    if (data.boundary) {
+      const bGrid = el("div", "harness-boundary-grid");
+
+      const aiCard = el("div", "sb-soft-card harness-boundary-card harness-boundary-card--ai");
+      aiCard.appendChild(el("span", "sb-pill sb-pill--leaf", "任せる領域"));
+      aiCard.appendChild(el("h3", null, data.boundary.aiTitle));
+      const aiUl = el("ul", "harness-boundary-list");
+      (data.boundary.aiItems || []).forEach((txt) => aiUl.appendChild(el("li", null, txt)));
+      aiCard.appendChild(aiUl);
+      bGrid.appendChild(aiCard);
+
+      const humanCard = el("div", "sb-craft-box harness-boundary-card harness-boundary-card--human");
+      humanCard.appendChild(el("span", "sb-pill sb-pill--orange", "人間が握る停止線"));
+      humanCard.appendChild(el("h3", null, data.boundary.humanTitle));
+      const hUl = el("ul", "harness-boundary-list");
+      (data.boundary.humanItems || []).forEach((txt) => hUl.appendChild(el("li", null, txt)));
+      humanCard.appendChild(hUl);
+      bGrid.appendChild(humanCard);
+
+      host.appendChild(bGrid);
+    }
+  }
+
   async function loadJson(path) {
     const res = await fetch(path, { cache: "no-cache" });
     if (!res.ok) throw new Error(`HTTP ${res.status} (${path})`);
@@ -911,6 +1232,7 @@
 
   async function bootstrapCollections() {
     const targets = [
+      { path: "./data/harness-cycle.json", init: initHarnessCycle, fallbackId: "harnessShowcase", expectObject: true },
       { path: "./data/ai-views.json", init: initAiViews, fallbackId: "aiViewsGrid" },
       { path: "./data/shifts.json", init: initShifts, fallbackId: "shiftsList" },
       { path: "./data/timeline.json", init: initTimeline, fallbackId: "timelineList" },
@@ -920,7 +1242,11 @@
       targets.map(async (t) => {
         try {
           const data = await loadJson(t.path);
-          t.init(Array.isArray(data) ? data : []);
+          if (t.expectObject) {
+            t.init(data && typeof data === "object" ? data : null);
+          } else {
+            t.init(Array.isArray(data) ? data : []);
+          }
         } catch (_err) {
           const host = document.getElementById(t.fallbackId);
           if (host) {

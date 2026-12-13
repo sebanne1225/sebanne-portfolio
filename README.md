@@ -24,8 +24,10 @@ sebanne-portfolio/
     ├── styles.css                 # ポートフォリオ用スタイル
     ├── app.js                     # フィルタ・検索・段階表示・JSON 描画・ワンクリックコピー
     ├── data/                      # コンテンツデータ（JSON 追記だけで更新可能）
+    │   ├── harness-cycle.json     # AI ハーネス・ワンサイクル構成＆具体実例
     │   ├── ai-views.json          # AI 観ノート一覧
     │   ├── shifts.json            # 自分の変化ログ（BEFORE → AFTER）
+    │   ├── timeline.json          # AI生タイムライン（変遷年表）
     │   └── shelf.json             # おすすめ棚（↓おもろい）
     └── assets/
         ├── favicon.svg
