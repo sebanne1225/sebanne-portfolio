@@ -259,6 +259,9 @@
         if (isSafeHttpUrl(item.url)) {
           const actions = el("div", "work-actions");
           actions.appendChild(makeExternalLink(item.url, item.urlLabel || "関連ポストを見る"));
+          if (isSafeHttpUrl(item.subUrl)) {
+            actions.appendChild(makeExternalLink(item.subUrl, item.subCta || "関連リンク"));
+          }
           card.appendChild(actions);
         }
 
